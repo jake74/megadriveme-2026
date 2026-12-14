@@ -80,19 +80,43 @@ document.addEventListener('DOMContentLoaded', function () {
     getAverageColorFromImage('cover-image');
   }
 
+  // full-screen cover
+  // Desktop animates with a CSS transition. On phones the cover jumps from the
+  // page into a fixed layer, which CSS can't animate, so it morphs with a
+  // view transition where the browser supports it.
+  function toggleCoverFullScreen() {
+    var gameCover = document.querySelector('.game-detail-cover');
+    if (!gameCover) {
+      return;
+    }
+
+    var toggle = function () {
+      gameCover.classList.toggle('full-screen');
+      document.body.classList.toggle('full-screen');
+    };
+
+    var isPhone = window.matchMedia('(max-width: 749.98px)').matches;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (isPhone && !reduceMotion && document.startViewTransition) {
+      document.startViewTransition(toggle);
+    } else {
+      toggle();
+    }
+  }
+
   // toggle full-screen cover on click
   document.addEventListener('click', function(e) {
     if (e.target.closest('.game-case')) {
-      document.querySelector('.game-detail-cover').classList.toggle('full-screen');
-      document.querySelector('body').classList.toggle('full-screen');
+      toggleCoverFullScreen();
     }
   });
 
-  // toggle full-screen on Escape key
+  // close full-screen on Escape key
   document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && document.querySelector('.game-detail-cover').classList.contains('full-screen')) {
-      document.querySelector('.game-detail-cover').classList.toggle('full-screen');
-      document.querySelector('body').classList.toggle('full-screen');
+    var gameCover = document.querySelector('.game-detail-cover');
+    if (e.key === 'Escape' && gameCover && gameCover.classList.contains('full-screen')) {
+      toggleCoverFullScreen();
     }
   });
 

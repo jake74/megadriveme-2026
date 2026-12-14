@@ -106,3 +106,45 @@ add_filter( 'wpseo_metabox_prio', 'move_yoast_to_bottom');
 
 // Add X-Frame-Options header to prevent clickjacking
 add_action( 'send_headers', 'send_frame_options_header', 10, 0 );
+
+/**
+ * Search: return every match on one page so search.php can group results
+ * by platform. Capped at 300 to keep a very broad search cheap.
+ */
+function mdme_search_all_results( $query ) {
+	if ( is_admin() || ! $query->is_main_query() || ! $query->is_search() ) {
+		return;
+	}
+
+	$query->set( 'post_type', array( 'mega-drive', 'mega-cd', '32x', 'hardware', 'post', 'page' ) );
+	$query->set( 'posts_per_page', 300 );
+	$query->set( 'no_found_rows', true );
+}
+add_action( 'pre_get_posts', 'mdme_search_all_results' );
+
+/**
+ * Search: also match the game title fields and publisher stored in ACF.
+ *
+ * WordPress builds one group per search word ("title OR excerpt OR content");
+ * this adds "OR any of these custom fields" to each group, so multi-word
+ * searches still need every word to match somewhere.
+ */
+function mdme_search_custom_fields( $search, $query ) {
+	if ( '' === $search || is_admin() || ! $query->is_main_query() || ! $query->is_search() ) {
+		return $search;
+	}
+
+	global $wpdb;
+
+	$keys = array( 'japanese_title', 'aka', 'euro', 'usa', 'publisher' );
+	$keys_sql = "'" . implode( "','", array_map( 'esc_sql', $keys ) ) . "'";
+
+	return preg_replace_callback(
+		"/\({$wpdb->posts}\.post_content LIKE ('(?:[^'\\\\]|\\\\.)*')\)/",
+		static function ( $match ) use ( $wpdb, $keys_sql ) {
+			return $match[0] . " OR EXISTS ( SELECT 1 FROM {$wpdb->postmeta} AS mdme_pm WHERE mdme_pm.post_id = {$wpdb->posts}.ID AND mdme_pm.meta_key IN ( {$keys_sql} ) AND mdme_pm.meta_value LIKE {$match[1]} )";
+		},
+		$search
+	);
+}
+add_filter( 'posts_search', 'mdme_search_custom_fields', 10, 2 );

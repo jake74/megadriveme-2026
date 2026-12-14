@@ -15,9 +15,9 @@ $publisher = '';
 $platform = get_post_type();
 $post_type = get_post_type();
 
-if ( $post_type === 'mega-drive' || $post_type === 'mega-cd' || $post_type === '32x' ) {
+if ( is_singular( array( 'mega-drive', 'mega-cd', '32x' ) ) ) {
 	$game_title = strtolower( get_the_title() );
-	$publisher = strtolower( get_field('publisher') );
+	$publisher = strtolower( (string) get_field('publisher') );
 	$body_class = 'platform-' . sanitize_title( $platform ) . ' game-' . sanitize_title( $game_title ) . ' publisher-' . sanitize_title( $publisher );
 }
 ?>

@@ -1,7 +1,14 @@
 .icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
   li {
     aspect-ratio: 92/69;
-    width: 100%;
+    width: 56px;
     height: auto;
     display: block;
     text-indent: -9999px;
@@ -35,6 +42,22 @@
     background-image: url(assets/images/players-1-8.svg);
   }
 
+  .battery {
+    background-image: url(assets/images/icon-back-up-ram.svg);
+  }
+  .btn6 {
+    background-image: url(assets/images/icon-pad6b.svg);
+  }
+  .multitap {
+    background-image: url(assets/images/icon-sega_tap.svg);
+  }
+  .modem {
+    background-image: url(assets/images/icon-modem.svg);
+  }
+  .mouse {
+    background-image: url(assets/images/icon-sega_mouse.svg);
+  }
+
   .genre {
 
     &.act {
@@ -57,6 +80,9 @@
     }
     &.stg {
       background-image: url(assets/images/genre-stg.svg);
+    }
+    &.spt {
+      background-image: url(assets/images/genre-spt.svg);
     }
     &.slg {
       background-image: url(assets/images/genre-slg.svg);

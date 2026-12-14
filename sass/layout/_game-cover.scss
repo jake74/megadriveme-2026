@@ -3,9 +3,30 @@
 @use "../mixins/mq" as mq;
 @use 'sass:color';
 
+// phones: no gap under the header, cover block takes half the screen,
+// a single gap before the content
+.site-header:has(~ .game-detail-cover) .header-content {
+	@include mq.mq($until: medium) {
+		margin-bottom: 0;
+	}
+}
+
+.game-detail-cover + .site-main {
+	@include mq.mq($until: medium) {
+		padding-top: var(--gap);
+	}
+}
+
 .game-detail-cover {
-	height: 100vh;
-  z-index: 999;
+	height: 50dvh;
+	// phones: scrolls behind the sticky header (z-index 500);
+	// full-screen lifts it above (see .full-screen)
+	z-index: 1;
+
+	@include mq.mq($from: medium) {
+		height: 100vh;
+		z-index: 999;
+	}
 	
 	@include mq.mq($from: mediumlarge) {
 		transition: all 1.5s ease-in-out;
@@ -76,6 +97,26 @@
 	&.full-screen {
     width: 100dvw;
 		filter: drop-shadow(0 20px 20px rgba(black, 1));
+
+		// phones: take over the whole screen, above the sticky header
+		@include mq.mq($until: medium) {
+			position: fixed;
+			inset: 0;
+			height: 100dvh;
+			margin: 0;
+			z-index: 1000;
+
+			.game-case {
+				max-width: none;
+				max-height: none;
+			}
+
+			.game-case img {
+				width: 86vw;
+				height: auto;
+				max-height: calc(100dvh - 8vh - 12px);
+			}
+		}
 
     &:before {
       opacity: 0.25;
@@ -186,6 +227,11 @@
 			height: 100%;
 			max-height: 56vh;
 			width: auto;
+
+			// phones: fit inside the 50dvh block (less the wrapper padding and case margins)
+			@include mq.mq($until: medium) {
+				max-height: calc(50dvh - 8vh - 12px);
+			}
 			// opacity: 0;
 			// transition: all 0.5s ease-in-out;
 
@@ -234,9 +280,9 @@
 					height: 100%;
 					background-image: repeating-linear-gradient(90deg, rgba(white, 0.15), $color_black 4%, rgba(black, 0.15) 9% );
 					border-top: 1px solid rgba(white, 0.25);
-					border-right: 1px solid rgab(white, 0.7);
+					border-right: 1px solid rgba(white, 0.7);
 					border-bottom: 1px solid rgba(black, 0.75);
-					border-left: 1px solid rgab(white, 0.2);
+					border-left: 1px solid rgba(white, 0.2);
 				}
 	
 				&:after {
@@ -256,5 +302,37 @@
 			}
 		}
 		
+	}
+}
+
+
+// phones: stop the page scrolling behind the full-screen cover
+body.full-screen {
+	@include mq.mq($until: medium) {
+		overflow: hidden;
+	}
+}
+
+
+// phones: names for the view transition that morphs the cover in and out of
+// full screen (js/scripts.js); the case gets its own so it scales smoothly
+@include mq.mq($until: medium) {
+	.game-detail-cover {
+		view-transition-name: game-cover;
+	}
+
+	.game-detail-cover .game-case {
+		view-transition-name: game-cover-case;
+	}
+
+	::view-transition-group(game-cover),
+	::view-transition-group(game-cover-case) {
+		animation-duration: 0.6s;
+		animation-timing-function: ease-in-out;
+	}
+
+	::view-transition-old(game-cover),
+	::view-transition-new(game-cover) {
+		height: 100%;
 	}
 }

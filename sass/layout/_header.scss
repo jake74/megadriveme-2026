@@ -6,6 +6,23 @@
   position: sticky;
   top: 0;
   z-index: 500;
+
+  // phones: white runs edge to edge (past the .site padding) so full-bleed
+  // content like the game cover can't show either side as it scrolls under
+  @include mq.mq($until: medium) {
+    margin-left: calc(var(--gap) * -1);
+    margin-right: calc(var(--gap) * -1);
+    padding-left: var(--gap);
+    padding-right: var(--gap);
+    background: white;
+  }
+
+  @include mq.mq($from: small, $until: medium) {
+    margin-left: calc(var(--gap-double) * -1);
+    margin-right: calc(var(--gap-double) * -1);
+    padding-left: var(--gap-double);
+    padding-right: var(--gap-double);
+  }
   
   .header-content {
     background: white;

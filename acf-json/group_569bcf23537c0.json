@@ -426,7 +426,7 @@
         },
         {
             "key": "field_46",
-            "label": "YouTube video",
+            "label": "YouTube video (old – use Videos)",
             "name": "youtube",
             "aria-label": "",
             "type": "text",
@@ -449,7 +449,7 @@
         },
         {
             "key": "field_48",
-            "label": "Screenshot1",
+            "label": "Screenshot 1 (old – use Screenshots)",
             "name": "screenshot1",
             "aria-label": "",
             "type": "image",
@@ -474,7 +474,7 @@
         },
         {
             "key": "field_49",
-            "label": "Screenshot2",
+            "label": "Screenshot 2 (old – use Screenshots)",
             "name": "screenshot2",
             "aria-label": "",
             "type": "image",
@@ -499,7 +499,7 @@
         },
         {
             "key": "field_50",
-            "label": "Screenshot3",
+            "label": "Screenshot 3 (old – use Screenshots)",
             "name": "screenshot3",
             "aria-label": "",
             "type": "image",
@@ -524,7 +524,7 @@
         },
         {
             "key": "field_51",
-            "label": "Screenshot4",
+            "label": "Screenshot 4 (old – use Screenshots)",
             "name": "screenshot4",
             "aria-label": "",
             "type": "image",
@@ -549,7 +549,7 @@
         },
         {
             "key": "field_52",
-            "label": "Screenshot5",
+            "label": "Screenshot 5 (old – use Screenshots)",
             "name": "screenshot5",
             "aria-label": "",
             "type": "image",
@@ -574,7 +574,7 @@
         },
         {
             "key": "field_53",
-            "label": "Screenshot6",
+            "label": "Screenshot 6 (old – use Screenshots)",
             "name": "screenshot6",
             "aria-label": "",
             "type": "image",
@@ -596,6 +596,100 @@
             "max_height": 0,
             "max_size": 0,
             "mime_types": ""
+        },
+        {
+            "key": "field_6b1ffd7f2d02a",
+            "label": "Screenshots",
+            "name": "screenshots",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add screenshot",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_6b1ffd7f2d031",
+                    "label": "screenshot",
+                    "name": "screenshot",
+                    "aria-label": "",
+                    "type": "image",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": "",
+                    "allow_in_bindings": 0,
+                    "preview_size": "medium",
+                    "parent_repeater": "field_6b1ffd7f2d02a"
+                }
+            ]
+        },
+        {
+            "key": "field_6b1ffd7f2d038",
+            "label": "Videos",
+            "name": "videos",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add video",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_6b1ffd7f2d03f",
+                    "label": "Video",
+                    "name": "video",
+                    "aria-label": "",
+                    "type": "oembed",
+                    "instructions": "https:\/\/www.youtube.com\/watch?v=",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "width": "",
+                    "height": "",
+                    "allow_in_bindings": 0,
+                    "parent_repeater": "field_6b1ffd7f2d038"
+                }
+            ]
         }
     ],
     "location": [
@@ -625,5 +719,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1786542414
+    "modified": 1797258623
 }

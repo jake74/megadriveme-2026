@@ -3,58 +3,116 @@
 @use "../mixins/mq" as mq;
 @use 'sass:color';
 
-.search {
-  // outline: 1px dotted red;
+// Search form (searchform.php)
 
-  label {
-    display: none;
+.searchform {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+// .searchform prefix beats the generic input[type="search"] box in _fields.scss
+.searchform .search-field {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid color.adjust($color_md-grey, $lightness: 25%);
+  border-radius: 0;
+  color: $color_black;
+  background: transparent;
+  outline: 0;
+  @include mixins.font-size(0.825);
+  -webkit-appearance: none;
+  appearance: none;
+
+  &::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+
+  &:focus {
+    border-bottom-color: $color_black;
   }
 }
 
-.searchform {
-  width: 100%;
+// icon sits at the right; the field opens leftwards towards it
+.search-toggle,
+.search-submit {
+  order: 2;
+  flex: none;
+  display: block;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent url('assets/images/search-24px.svg') center center no-repeat;
+  background-size: 24px auto;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s ease-in-out;
 
-  div {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+// outside the header the field is always open, so the label icon isn't needed
+.search-toggle {
+  display: none;
+}
+
+// ---------------------------------------------------------------------------
+// Header: collapsed to the icon, expands to fill its grid cell
+
+.site-header .searchform {
+  .search-field {
+    flex: 0 1 0%;
+    width: auto;
+    opacity: 0;
+    border-bottom-color: transparent;
+    transition: flex-basis 0.3s ease-in-out, opacity 0.2s ease-in-out, border-color 0.2s ease-in-out;
   }
 
-  input[type="text"] {
-    flex: 1;
-    padding-left: 0;
-    padding-right: 0;
-    border-radius: 0;
-    border: 0;
-    border-bottom: 1px solid color.adjust($color-md_grey, $lightness: 25%);
-    color: $color_black;
-    @include mixins.font-size(0.825);
-    outline-color: $color_md-green;
+  .search-toggle {
+    display: block;
   }
 
-  input[type="submit"] {
-    background: transparent url('assets/images/search-24px.svg') center center no-repeat;
-    background-size: 24px auto;
-    border: 0;
-    padding: 0;
-    text-indent: -9999px;
-    width: 32px;
-    height: 32px;
-    overflow: hidden;
-    opacity: 0.5;
+  .search-submit {
+    display: none;
   }
 
-  &:hover {
-    input[type="text"] {
-      border-bottom-color: $color_md-grey;
+  // open: hovered, clicked/focused, or already holding a search term
+  &:hover,
+  &:focus-within,
+  &:has(.search-field:not(:placeholder-shown)) {
+    .search-field {
+      flex-basis: 100%;
+      opacity: 1;
+      border-bottom-color: color.adjust($color_md-grey, $lightness: 25%);
     }
-    input[type="submit"] {
+
+    .search-toggle {
       opacity: 1;
     }
   }
-}
 
-.search-field {
-  width: 100%;
+  &:focus-within .search-field {
+    border-bottom-color: $color_black;
+  }
+
+  // once something's typed, the icon becomes the submit button
+  &:has(.search-field:not(:placeholder-shown)) {
+    .search-toggle {
+      display: none;
+    }
+
+    .search-submit {
+      display: block;
+      opacity: 1;
+    }
+  }
 }

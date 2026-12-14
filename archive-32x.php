@@ -27,7 +27,8 @@ get_header(); ?>
 
 			$game_covers = new WP_Query( array(
 				'post_type' => '32x',
-				'posts_per_page' => -1,
+				'posts_per_page' => 1,
+				'fields' => 'ids',
 				'meta_query' => array(
 					array(
 						'key' => '_thumbnail_id',

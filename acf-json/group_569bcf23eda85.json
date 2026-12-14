@@ -21,6 +21,27 @@
             "selected": 0
         },
         {
+            "key": "field_6b1ffd7f2cff9",
+            "label": "Japanese Title",
+            "name": "japanese_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_88",
             "label": "AKA",
             "name": "aka",
@@ -42,6 +63,48 @@
             "maxlength": "",
             "readonly": 0,
             "disabled": 0
+        },
+        {
+            "key": "field_6b1ffd7f2d000",
+            "label": "Euro Release",
+            "name": "euro",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Title of European release",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6b1ffd7f2d007",
+            "label": "US Release",
+            "name": "usa",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Title of US release",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         },
         {
             "key": "field_569bddec4db39",
@@ -499,8 +562,102 @@
             "selected": 0
         },
         {
+            "key": "field_6b1ffd7f2d00e",
+            "label": "Screenshots",
+            "name": "screenshots",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add screenshot",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_6b1ffd7f2d015",
+                    "label": "screenshot",
+                    "name": "screenshot",
+                    "aria-label": "",
+                    "type": "image",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": "",
+                    "allow_in_bindings": 0,
+                    "preview_size": "medium",
+                    "parent_repeater": "field_6b1ffd7f2d00e"
+                }
+            ]
+        },
+        {
+            "key": "field_6b1ffd7f2d01c",
+            "label": "Videos",
+            "name": "videos",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add video",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_6b1ffd7f2d023",
+                    "label": "Video",
+                    "name": "video",
+                    "aria-label": "",
+                    "type": "oembed",
+                    "instructions": "https:\/\/www.youtube.com\/watch?v=",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "width": "",
+                    "height": "",
+                    "allow_in_bindings": 0,
+                    "parent_repeater": "field_6b1ffd7f2d01c"
+                }
+            ]
+        },
+        {
             "key": "field_24",
-            "label": "YouTube video",
+            "label": "YouTube video (old – use Videos)",
             "name": "youtube",
             "aria-label": "",
             "type": "text",
@@ -523,7 +680,7 @@
         },
         {
             "key": "field_61",
-            "label": "Screenshot1",
+            "label": "Screenshot 1 (old – use Screenshots)",
             "name": "screenshot1",
             "aria-label": "",
             "type": "image",
@@ -548,7 +705,7 @@
         },
         {
             "key": "field_62",
-            "label": "Screenshot2",
+            "label": "Screenshot 2 (old – use Screenshots)",
             "name": "screenshot2",
             "aria-label": "",
             "type": "image",
@@ -573,7 +730,7 @@
         },
         {
             "key": "field_63",
-            "label": "Screenshot3",
+            "label": "Screenshot 3 (old – use Screenshots)",
             "name": "screenshot3",
             "aria-label": "",
             "type": "image",
@@ -598,7 +755,7 @@
         },
         {
             "key": "field_64",
-            "label": "Screenshot4",
+            "label": "Screenshot 4 (old – use Screenshots)",
             "name": "screenshot4",
             "aria-label": "",
             "type": "image",
@@ -623,7 +780,7 @@
         },
         {
             "key": "field_65",
-            "label": "Screenshot5",
+            "label": "Screenshot 5 (old – use Screenshots)",
             "name": "screenshot5",
             "aria-label": "",
             "type": "image",
@@ -648,7 +805,7 @@
         },
         {
             "key": "field_66",
-            "label": "Screenshot6",
+            "label": "Screenshot 6 (old – use Screenshots)",
             "name": "screenshot6",
             "aria-label": "",
             "type": "image",
@@ -697,5 +854,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1786542402
+    "modified": 1797258623
 }

@@ -30,17 +30,17 @@ $news_count = "0";
 				$news_count++;
 			?>
 
-				<article id="post-<?php the_ID(); ?>" <?php post_class('news-card',$news_count); ?>>
+				<article id="post-<?php the_ID(); ?>" <?php post_class( 'news-card news-card-' . $news_count ); ?>>
 
 					<div class="post-thumbnail">
 						<a href="<?php echo the_permalink(); ?>">
 							<?php 
 							if ($news_count == "1") {
-								the_post_thumbnail('news-card-large');
+								the_post_thumbnail('large');
 							} elseif ( ($news_count == "2") || ($news_count == "3") ) {
-								the_post_thumbnail('news-card-medium');
+								the_post_thumbnail('medium_large');
 							} else {
-								the_post_thumbnail('news-card-small');
+								the_post_thumbnail('medium');
 							} 
 							
 							if(get_the_post_thumbnail() == null) : ?>

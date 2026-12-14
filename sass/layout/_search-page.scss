@@ -1,0 +1,66 @@
+@use "../mixins/mixins-master" as mixins;
+@use "../variables-site/variables-site" as *;
+@use "../mixins/mq" as mq;
+@use 'sass:color';
+
+// Search results, grouped by platform (search.php).
+// Headings and cover grids reuse the home page (.cabinet-content) styles.
+
+.search-content {
+  .search-header {
+    margin-bottom: var(--gap-double);
+
+    .section-title {
+      margin-bottom: var(--gap-half);
+
+      .search-term {
+        font-weight: 700;
+      }
+    }
+  }
+
+  .search-group {
+    margin-bottom: var(--gap-double);
+  }
+
+  // result totals beside each heading
+  .search-group-count {
+    color: color.adjust($color_md-grey, $lightness: 20%);
+    font-weight: 200;
+  }
+
+  .search-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid $color_md-light-grey;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--gap);
+      padding: var(--gap-half) 0;
+      border-bottom: 1px solid $color_md-light-grey;
+    }
+
+    a {
+      color: $color_black;
+      text-decoration: none;
+
+      &:hover {
+        color: $color_md-red;
+      }
+    }
+
+    time {
+      flex: none;
+      color: $color_md-grey;
+      font-size: 0.875rem;
+    }
+  }
+
+  .search-none {
+    color: $color_md-grey;
+  }
+}

@@ -132,7 +132,7 @@ function dekiru_scripts() {
 		wp_enqueue_script( 'magnifique-scripts', get_template_directory_uri() . '/js/vendor/jquery.magnific-popup-edit.js', array(), null, true );
 	*/
 
-	wp_enqueue_script( 'dekiru-scripts', get_template_directory_uri() . '/js/min/scripts.min.js', array(), null, true );
+	wp_enqueue_script( 'dekiru-scripts', get_template_directory_uri() . '/js/min/scripts.min.js', array(), filemtime( get_template_directory() . '/js/min/scripts.min.js' ), true );
 
 	if ( is_page_template( 'template-home.php' ) ) {
 		wp_enqueue_script( 'dekiru-home-random', get_template_directory_uri() . '/js/home-random.js', array(), null, true );
@@ -156,7 +156,8 @@ function dekiru_scripts() {
 		);
 	}
 
-	wp_enqueue_style( 'dekiru-style', get_stylesheet_uri() );
+	// version = file modified time, so browsers pick up each rebuild
+	wp_enqueue_style( 'dekiru-style', get_stylesheet_uri(), array(), filemtime( get_stylesheet_directory() . '/style.css' ) );
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
@@ -593,3 +594,8 @@ require get_template_directory() . '/inc/custom-post-types.php';
  * ACF local JSON admin tools.
  */
 require get_template_directory() . '/inc/acf-tools.php';
+
+/**
+ * Field helpers for the game pages.
+ */
+require get_template_directory() . '/inc/game-fields.php';

@@ -1,182 +1,410 @@
 @use "../mixins/mixins-master" as mixins;
 @use "../variables-site/variables-site" as *;
 @use "../mixins/mq" as mq;
-@use 'sass:color';
 
-// .game-detail-cover {
-//   grid-column: 1 / span 12;
-
-//   @include mq.mq($from: mediumlarge) {
-//     grid-column: 1 / span 6;
-//   }
-
-//   @include mq.mq($from: large) {
-//     grid-column: 1 / span 4;
-//   }
-// }
+// Single game page (Mega Drive, Mega CD, 32X)
+// Layout: 12-column grid, details cols 1–8, media cols 10–12.
 
 .single-game {
   display: grid;
-  gap: var(--gap);
+  gap: var(--gap-double) var(--gap);
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-column: 1 / span 12;
-
-  @include mq.mq($from: mediumlarge) {
-    grid-column: 7 / span 6;
-  }
-
-  @include mq.mq($from: large) {
-    grid-column: 5 / span 8;
-  }
+  padding-bottom: var(--gap-double);
 }
+
+// ---------------------------------------------------------------------------
+// Header: titles + previous / next covers
 
 .game-header {
-  display: grid;
-  gap: var(--gap-half);
-  grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-column: 1 / span 12;
-  padding-bottom: var(--gap);
-  border-bottom: 1px solid $color_md-light-grey;
-
-  .game-title,
-  .japanese-title {
-    grid-column: 1 / span 12;
-    line-height: 1;
-    font-size: 3rem;
-    margin-bottom: 0;
-  }
-}
-
-.title-misc-info {
-  grid-column: 1 / span 6;
   display: grid;
   gap: var(--gap);
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-flow: column;
-  align-items: top;
-  color: $color_md-grey;
-  font-weight: 600;
-  // margin-bottom: var(--gap);
-
-  p {
-    margin-bottom: 0;
-  }
-
-  .catalog-no {
-    grid-column: 1 / span 3;
-  }
-  .aka {
-    grid-column: 5 / span 6;
-  }
-
+  align-items: end;
 }
 
-// .japanese-title {
-//   letter-spacing: 0;
-// }
-
-.game-navigation {
-  grid-column: 7 / span 6;
-  display: grid;
-  gap: var(--gap);
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-
-  .game-nav {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    grid-column: 5 / span 2;
-    display: grid;
-    gap: var(--gap);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-flow: column;
-  }
-
-  a {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 22/40;
-    background-color: $color_md-light-grey;
-    text-indent: -9999px;
-    transition: background-color 0.2s ease-in-out;
-    mask-repeat: no-repeat;
-    mask-position: center center;
-    mask-size: 100% auto;
-
-    &:hover {
-      background-color: $color_md-green;
-    }
-  }
-
-  .back-to-covers {
-    grid-column: 2 / span 1;
-
-    a {
-      mask-image: url(assets/images/cover-grid.svg);
-    }
-  }
-
-  .prev {
-    display: flex;
-    grid-column: 1 / span 1;
-
-    a {
-      margin-left: auto;
-      transform: scaleX(-1);
-    }
-  }
-
-  .next {
-    grid-column: 3 / span 1;
-  }
-
-  .prev,
-  .next {
-    a {
-      mask-image: url(assets/images/nav-arrow.svg);
-    }
-  }
-
-  span {
-    display: none;
-  }
-}
-
-
-.game-data-sheet {
-  container-type: inline-size;
+.game-titles {
   grid-column: 1 / span 12;
 
-  @include mq.mq($from: mediumlarge) {
+  @include mq.mq($from: large) {
     grid-column: 1 / span 8;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-weight: 200;
-    letter-spacing: 0.025em;
-    font-size: 32px;
+  .game-title {
+    margin: 0;
+    font-size: clamp(2.375rem, 4vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
 
-    @include mq.mq($from: mediumlarge) {
-      font-size: 6cqw;
+  .japanese-title {
+    margin: 0.25rem 0 0;
+    font-size: clamp(1.875rem, 3vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .aka {
+    margin: 0.5rem 0 0;
+    color: $color_md-grey;
+    font-size: 0.9375rem;
+  }
+}
+
+.game-navigation {
+  grid-column: 1 / span 12;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  @include mq.mq($from: large) {
+    grid-column: 9 / span 4;
+    justify-content: flex-end;
+  }
+}
+
+.game-nav-adjacent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+
+  &.next {
+    flex-direction: row-reverse;
+  }
+
+  &:hover .game-nav-cover {
+    opacity: 0.75;
+  }
+
+  &.is-empty .game-nav-arrow {
+    opacity: 0.25;
+  }
+}
+
+.game-nav-arrow {
+  display: block;
+  width: 9px;
+  aspect-ratio: 22/40;
+  background-color: $color_black;
+  mask: url(assets/images/nav-arrow.svg) no-repeat center / contain;
+
+  .prev & {
+    transform: scaleX(-1);
+  }
+}
+
+.game-nav-cover {
+  display: block;
+  width: 44px;
+  aspect-ratio: 232/322;
+  overflow: hidden;
+  transition: opacity 0.2s ease-in-out;
+
+  body.single-mega-cd & {
+    width: 56px;
+    aspect-ratio: 1;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .is-empty & {
+    border: 1px dashed $color_md-light-grey;
+  }
+}
+
+.game-nav-library {
+  display: block;
+  width: 12px;
+  aspect-ratio: 22/40;
+  margin: 0 8px;
+  background-color: $color_black;
+  mask: url(assets/images/cover-grid.svg) no-repeat center / contain;
+  transition: background-color 0.2s ease-in-out;
+
+  &:hover {
+    background-color: $color_md-red;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Hover tips (feature icons, previous / next, library link)
+
+.single-game [data-tip] {
+  position: relative;
+
+  &::after,
+  &::before {
+    position: absolute;
+    left: 50%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease-in-out;
+    z-index: 10;
+  }
+
+  // box
+  &::after {
+    content: attr(data-tip);
+    bottom: calc(100% + 8px);
+    transform: translateX(-50%);
+    padding: 6px 10px;
+    background: $color_black;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-indent: 0;
+    text-transform: none;
+    width: max-content;
+    max-width: 260px;
+    white-space: normal;
+  }
+
+  // pointer
+  &::before {
+    content: '';
+    bottom: calc(100% + 2px);
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-bottom: 0;
+    border-top-color: $color_black;
+  }
+
+  &:hover,
+  &:focus-visible {
+    &::after,
+    &::before {
+      opacity: 1;
     }
+  }
+
+  // previous / next sit at the edges of the row, so their tips line up from
+  // the outer edge instead of centring (which would run under the cover panel
+  // or off the page)
+  &.game-nav-adjacent.prev::after {
+    left: 0;
+    transform: none;
+  }
+
+  // below large the covers sit under the title at the left, so the next tip
+  // also runs rightwards; from large they sit at the right of the row
+  &.game-nav-adjacent.next::after {
+    left: 0;
+    transform: none;
+
+    @include mq.mq($from: large) {
+      left: auto;
+      right: 0;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Columns
+
+.game-data-sheet,
+.game-media {
+  grid-column: 1 / span 12;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-double);
+}
+
+.game-data-sheet {
+  @include mq.mq($from: mediumlarge) {
+    grid-column: 1 / span 8;
   }
 }
 
 .game-media {
-  grid-column: 1 / span 12;
-
   @include mq.mq($from: mediumlarge) {
-    grid-column: 10/ span 3;
+    grid-column: 10 / span 3;
+  }
+}
+
+.single-game .sub-title {
+  margin: 0 0 var(--gap-half);
+  font-size: 2rem;
+  font-weight: 200;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+// ---------------------------------------------------------------------------
+// Details: specs, regional titles and feature icons share one column grid
+
+.game-specs,
+.regions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+
+  @include mq.mq($from: medium) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.game-specs {
+  dt {
+    margin-bottom: 4px;
+    color: $color_md-grey;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    @include mixins.font-smoothing();
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-weight: 200;
-    letter-spacing: 0.025em;
-    font-size: 32px;
+  dd {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+}
 
-    @include mq.mq($from: mediumlarge) {
-      font-size: 2cqw;
+.regions {
+  margin-top: var(--gap);
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9375rem;
+
+    &::before {
+      content: '';
+      flex: 0 0 24px;
+      height: 16px;
+      background: no-repeat center / contain;
+    }
+
+    &.eu::before {
+      background-image: url(assets/images/flag-eur.svg);
+    }
+
+    &.us::before {
+      background-image: url(assets/images/flag-usa.svg);
     }
   }
+}
+
+.game-details .icons {
+  margin-top: var(--gap);
+}
+
+// ---------------------------------------------------------------------------
+// Copy and verdict
+
+.overview,
+.author-comment,
+.author-notes {
+  p {
+    margin-bottom: 1em;
+    line-height: 1.65;
+  }
+
+  .awaiting {
+    color: $color_md-grey;
+  }
+}
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+
+  .sub-title {
+    margin: 0;
+  }
+}
+
+.verdict-badge {
+  display: inline-block;
+  padding: 7px 14px;
+  background-color: $color_md-grey;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  @include mixins.font-smoothing();
+
+  &:hover,
+  &:focus {
+    color: white;
+    opacity: 0.85;
+  }
+
+  &.must_have {
+    background-color: $color_md-green;
+  }
+
+  &.worth_a_play {
+    background-color: $color_md-blue;
+  }
+
+  &.fans_of_genre {
+    background-color: $color_md-amber;
+
+    &,
+    &:hover,
+    &:focus {
+      color: $color_black;
+    }
+  }
+
+  &.language_barrier {
+    background-color: $color_black;
+  }
+
+  &.do_not_touch {
+    background-color: $color_md-red;
+  }
+
+  &.not_yet_reviewed {
+    background-color: $color_md-light-grey;
+
+    &,
+    &:hover,
+    &:focus {
+      color: $color_md-grey;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Media: video and screenshots
+
+.video-embed {
+  iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+  }
+
+  & + & {
+    margin-top: var(--gap-half);
+  }
+}
+
+// screenshots come in different sizes; every cell is 4:3 and the image fills it
+.game-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-half);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  // thumbnails and the lightbox itself: layout/_lightbox.scss
 }

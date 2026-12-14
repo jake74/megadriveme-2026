@@ -1,0 +1,14 @@
+<?php
+/**
+ * The template for displaying all 32X single posts
+ *
+ * @link https://developer.wordpress.org/themes/basics/template-hierarchy/#single-post
+ *
+ * @package dekiru
+ */
+
+get_header();
+
+get_template_part( 'template-parts/partial', 'game-single', array( 'platform' => '32x' ) );
+
+get_footer();

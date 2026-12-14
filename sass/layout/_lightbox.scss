@@ -1,0 +1,191 @@
+@use "../mixins/mixins-master" as mixins;
+@use "../variables-site/variables-site" as *;
+@use "../mixins/mq" as mq;
+
+// Screenshot lightbox – native popovers (no JavaScript).
+// Markup: template-parts/partial-game-single.php
+
+.game-gallery-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background-color: $color_md-light-grey;
+  cursor: zoom-in;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.2s ease-in-out;
+  }
+
+  &:hover img {
+    opacity: 0.85;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color_md-red;
+    outline-offset: 2px;
+  }
+}
+
+.lightbox {
+  // reset the UA popover box
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--gap-double) 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+
+  &:popover-open {
+    display: block;
+  }
+
+  &::backdrop {
+    background: rgba($color_black, 0.92);
+  }
+
+  // fade in / out
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+
+  &:popover-open {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  &::backdrop {
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+  }
+
+  &:popover-open::backdrop {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+// carousel: one slide per screenshot, snapping into place
+.lightbox-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  // native previous / next buttons (Chrome 135+); elsewhere swipe, scroll or arrow keys
+  &::scroll-button(left),
+  &::scroll-button(right) {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    aspect-ratio: 22/40;
+    border: 0;
+    background-color: white;
+    cursor: pointer;
+    opacity: 0.7;
+    mask: url(assets/images/nav-arrow.svg) no-repeat center / contain;
+    transition: opacity 0.2s ease-in-out;
+  }
+
+  &::scroll-button(left) {
+    left: var(--gap);
+    transform: translateY(-50%) scaleX(-1);
+  }
+
+  &::scroll-button(right) {
+    right: var(--gap);
+    transform: translateY(-50%);
+  }
+
+  &::scroll-button(left):hover,
+  &::scroll-button(right):hover {
+    opacity: 1;
+  }
+
+  &::scroll-button(left):disabled,
+  &::scroll-button(right):disabled {
+    opacity: 0.15;
+    cursor: default;
+  }
+}
+
+.lightbox-slide {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+// screenshots are small (≈320×224), so scale them up with crisp pixels
+.lightbox-image {
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 80px);
+  max-height: calc(100dvh - 160px);
+  min-width: min(calc(100% - 80px), 640px);
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.lightbox-count {
+  color: white;
+  font-size: 0.875rem;
+  opacity: 0.7;
+  @include mixins.font-smoothing();
+}
+
+.lightbox-close {
+  position: absolute;
+  top: var(--gap);
+  right: var(--gap);
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: white;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease-in-out;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4l16 16M20 4L4 20' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / contain;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+}

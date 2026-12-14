@@ -1,5 +1,6 @@
 <?php
-$post_type = get_post_type();
+// callers can pass array( 'post_type' => '' ) to force the site-wide set (e.g. search)
+$post_type = isset( $args['post_type'] ) ? $args['post_type'] : get_post_type();
 
 if ($post_type === 'mega-drive') {
   $showcase_photos = 'mega_drive_showcase';

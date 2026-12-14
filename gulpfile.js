@@ -30,7 +30,7 @@ function css() {
         overrideBrowserslist: ['last 2 versions']
       })
     ]))
-    .pipe(gulp.dest('./', { sourcemaps: true }))
+    .pipe(gulp.dest('./', { sourcemaps: '.' }))
     .pipe(browsersync.stream())
     .pipe(touch());
 };
@@ -51,13 +51,13 @@ function cssBuild() {
     ]))
     .pipe(cleanCss())
     .pipe(minify())
-    .pipe(gulp.dest('./', { sourcemaps: true }))
+    .pipe(gulp.dest('./', { sourcemaps: '.' }))
     .pipe(touch());
 };
 
 function scripts() {
   return gulp
-    .src('./js/*.js', { sourcemaps: true }) // https://gulpjs.com/docs/en/api/src/#sourcemaps
+    .src(['./js/*.js', '!./js/home-random.js', '!./js/birthdays.js'], { sourcemaps: true }) // page scripts are enqueued separately in functions.php
     .pipe(plumber()) // Prevent termination on error
     .pipe(concat('./scripts.min.js'))
     .pipe(buffer())
@@ -69,7 +69,7 @@ function scripts() {
 // Transpile, concatenate and minify scripts
 function scriptsBuild() {
   return gulp
-    .src('./js/*.js', { sourcemaps: false }) // https://gulpjs.com/docs/en/api/src/#sourcemaps
+    .src(['./js/*.js', '!./js/home-random.js', '!./js/birthdays.js'], { sourcemaps: false }) // page scripts are enqueued separately in functions.php
     .pipe(plumber()) // Prevent termination on error
     .pipe(concat('./scripts.min.js'))
     .pipe(buffer())
