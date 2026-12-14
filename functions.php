@@ -134,7 +134,8 @@ function dekiru_scripts() {
 
 	wp_enqueue_script( 'dekiru-scripts', get_template_directory_uri() . '/js/min/scripts.min.js', array(), filemtime( get_template_directory() . '/js/min/scripts.min.js' ), true );
 
-	if ( is_page_template( 'template-home.php' ) ) {
+	// random game shelves: home page and the 404 page
+	if ( is_page_template( 'template-home.php' ) || is_404() ) {
 		wp_enqueue_script( 'dekiru-home-random', get_template_directory_uri() . '/js/home-random.js', array(), null, true );
 		wp_localize_script(
 			'dekiru-home-random',

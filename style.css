@@ -2482,6 +2482,32 @@ body.single-mega-cd .game-nav-cover {
   color: #666;
 }
 
+.error-404 .error-404-header {
+  margin-bottom: var(--gap-double);
+}
+@media (min-width: 60em) {
+  .error-404 .error-404-header {
+    max-width: 66.6%;
+  }
+}
+.error-404 .error-404-header .section-title {
+  margin-bottom: var(--gap-half);
+}
+.error-404 .error-404-header p {
+  margin-bottom: var(--gap);
+  color: #666;
+}
+.error-404 .error-404-code {
+  color: #999999;
+  font-weight: 200;
+}
+.error-404 .error-404-search {
+  max-width: 420px;
+}
+.error-404 .error-404-shelf {
+  margin-bottom: var(--gap);
+}
+
 .icons {
   display: -webkit-box;
   display: -ms-flexbox;

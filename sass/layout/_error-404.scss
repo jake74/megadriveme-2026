@@ -1,0 +1,40 @@
+@use "../mixins/mixins-master" as mixins;
+@use "../variables-site/variables-site" as *;
+@use "../mixins/mq" as mq;
+@use 'sass:color';
+
+// 404 page (404.php). Headings and cover shelves reuse the home page
+// (.cabinet-content) styles; this only adds the intro block.
+
+.error-404 {
+  .error-404-header {
+    margin-bottom: var(--gap-double);
+
+    @include mq.mq($from: mediumlarge) {
+      max-width: 66.6%;
+    }
+
+    .section-title {
+      margin-bottom: var(--gap-half);
+    }
+
+    p {
+      margin-bottom: var(--gap);
+      color: $color_md-grey;
+    }
+  }
+
+  // grey code beside the heading, like the search totals
+  .error-404-code {
+    color: color.adjust($color_md-grey, $lightness: 20%);
+    font-weight: 200;
+  }
+
+  .error-404-search {
+    max-width: 420px;
+  }
+
+  .error-404-shelf {
+    margin-bottom: var(--gap);
+  }
+}
