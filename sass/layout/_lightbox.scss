@@ -195,3 +195,37 @@
     opacity: 1;
   }
 }
+
+// video popover: the player fills as much of the screen as 16:9 allows
+.lightbox-video {
+  &:popover-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.lightbox-video-frame {
+  position: relative;
+  width: min(calc(100% - 80px), calc((100dvh - 160px) * 16 / 9));
+  aspect-ratio: 16/9;
+  background-color: $color_black;
+
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+// shown only if the script hasn't loaded the player
+.lightbox-video-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}

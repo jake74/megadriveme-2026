@@ -192,6 +192,20 @@ function mdme_game_videos( $post_id = false ) {
 }
 
 /**
+ * YouTube video ID and title from a video's oEmbed HTML or URL.
+ *
+ * @param string $video oEmbed HTML (an iframe) or a YouTube URL.
+ * @return array array( 'id' => …, 'title' => … ), or an empty array if it isn't YouTube.
+ */
+function mdme_youtube_video( $video ) {
+	if ( ! preg_match( '#(?:youtube(?:-nocookie)?\.com/(?:embed/|watch\?v=|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})#', (string) $video, $m ) ) {
+		return array();
+	}
+	$title = preg_match( '/title="([^"]*)"/', (string) $video, $t ) ? html_entity_decode( $t[1], ENT_QUOTES, 'UTF-8' ) : '';
+	return array( 'id' => $m[1], 'title' => $title );
+}
+
+/**
  * The game's verdict, taken from its category.
  *
  * Only the review categories count; anything else (Blog, New Arrivals…)

@@ -235,8 +235,26 @@ $rotate = ( wp_rand( 0, 40 ) / 10 ) - 1.5;
       <?php if ( $videos ) : ?>
         <section class="entry-video">
           <h2 class="sub-title">Video</h2>
-          <?php foreach ( $videos as $video ) : ?>
-            <div class="video-embed"><?php echo $video; // oEmbed HTML from WordPress ?></div>
+          <?php foreach ( $videos as $v => $video ) :
+            $yt = mdme_youtube_video( $video );
+            if ( ! $yt ) : // not YouTube: keep WordPress's own embed ?>
+              <div class="video-embed"><?php echo $video; // oEmbed HTML from WordPress ?></div>
+              <?php continue;
+            endif;
+            $video_popover = 'video-' . get_the_ID() . '-' . $v;
+            $video_label   = $yt['title'] ? $yt['title'] : get_the_title() . ' video';
+          ?>
+            <?php // the thumbnail opens a popover; js/scripts.js loads the player into it on open and removes it on close ?>
+            <button type="button" class="video-thumb" popovertarget="<?php echo esc_attr( $video_popover ); ?>">
+              <img src="<?php echo esc_url( 'https://i.ytimg.com/vi/' . $yt['id'] . '/hqdefault.jpg' ); ?>" alt="" loading="lazy" width="480" height="360">
+              <span class="screen-reader-text">Play video: <?php echo esc_html( $video_label ); ?></span>
+            </button>
+            <div class="lightbox lightbox-video" id="<?php echo esc_attr( $video_popover ); ?>" popover aria-label="<?php echo esc_attr( $video_label ); ?>" data-youtube="<?php echo esc_attr( $yt['id'] ); ?>" data-title="<?php echo esc_attr( $video_label ); ?>">
+              <div class="lightbox-video-frame">
+                <a class="lightbox-video-fallback" href="<?php echo esc_url( 'https://www.youtube.com/watch?v=' . $yt['id'] ); ?>">Watch on YouTube</a>
+              </div>
+              <button type="button" class="lightbox-close" popovertarget="<?php echo esc_attr( $video_popover ); ?>" popovertargetaction="hide"><span class="screen-reader-text">Close</span></button>
+            </div>
           <?php endforeach; ?>
         </section>
       <?php endif; ?>

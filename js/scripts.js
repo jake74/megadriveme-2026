@@ -136,3 +136,33 @@ $(function(){
   });
 
 });
+
+// Video popovers (template-parts/partial-game-single.php): the YouTube player is only
+// loaded when the popover opens, and removed when it closes so the video stops.
+document.addEventListener('toggle', (event) => {
+  const box = event.target;
+  if (!(box instanceof HTMLElement) || !box.matches('.lightbox-video')) {
+    return;
+  }
+  const frame = box.querySelector('.lightbox-video-frame');
+  const player = frame.querySelector('iframe');
+  if (event.newState === 'open' && !player) {
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(box.dataset.youtube) + '?autoplay=1&rel=0&playsinline=1';
+    iframe.title = box.dataset.title || 'Video';
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    iframe.allowFullscreen = true;
+    frame.appendChild(iframe);
+  } else if (event.newState === 'closed' && player) {
+    player.remove();
+  }
+}, true);
+
+// The video popover fills the screen, so the browser's own click-outside never fires:
+// close it on a click anywhere but the player itself.
+document.addEventListener('click', (event) => {
+  const box = event.target.closest('.lightbox-video:popover-open');
+  if (box && !event.target.closest('.lightbox-video-frame')) {
+    box.hidePopover();
+  }
+});

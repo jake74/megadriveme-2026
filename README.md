@@ -58,6 +58,7 @@ The three field groups grew up separately, so the template reads the current fie
 * Older Mega CD values saved as the string `"null"` are treated as empty.
 * When the Overview Source field (`source`) is filled, the overview ends with "Source: Wikipedia" (or the site's name) linking to it – `mdme_game_source()`.
 * Screenshots were restored from the live site's attachments in December 2026 (233 games), so the old `screenshot1`–`6` fallback is rarely needed.
+* Empty overviews were filled from English Wikipedia in December 2026 (Plot section, else the opening summary; only articles in the platform's Wikipedia category), with the article in `source`. Games without a confident match were left empty.
 
 ### Lightbox – `inc/lightbox.php`
 
@@ -65,6 +66,10 @@ No JavaScript: each thumbnail opens a native popover (`popovertarget`), and each
 
 * `mdme_lightbox()` prints the popovers for a set of images; the game screenshots use it.
 * `[gallery]` shortcodes in posts are rendered through it too (`post_gallery` filter), so thumbnails open the lightbox rather than the bare image file. Photos use the `large` size with smooth scaling; screenshots scale with crisp pixels. Galleries set to `link="none"` are left to WordPress.
+
+### Video – `template-parts/partial-game-single.php`, `js/scripts.js`
+
+YouTube videos show as a thumbnail (`i.ytimg.com/vi/<id>/hqdefault.jpg`, cropped to 16:9) with a play arrow. It opens a popover; the player (youtube-nocookie.com, autoplay) is only added when the popover opens and removed when it closes, so nothing loads from YouTube until a video is played and closing stops it. A click anywhere off the player closes it, as do the close button and Esc. Without the script the popover shows a "Watch on YouTube" link. Videos that aren't YouTube keep WordPress's embed. `mdme_youtube_video()` pulls the ID and title from the oEmbed HTML or URL.
 
 ### Full-screen cover
 
