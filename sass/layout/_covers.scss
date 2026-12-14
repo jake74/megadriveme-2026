@@ -132,6 +132,11 @@
 		aspect-ratio: 232/232;
 	}
 
+	// hardware photos are landscape (hardware_archive 242×161)
+	&.cover-hardware {
+		aspect-ratio: 242/161;
+	}
+
 	img {
 		position: absolute;
 		top: 0;

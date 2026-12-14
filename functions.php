@@ -136,7 +136,7 @@ function dekiru_scripts() {
 
 	// random game shelves: home page and the 404 page
 	if ( is_page_template( 'template-home.php' ) || is_404() ) {
-		wp_enqueue_script( 'dekiru-home-random', get_template_directory_uri() . '/js/home-random.js', array(), null, true );
+		wp_enqueue_script( 'dekiru-home-random', get_template_directory_uri() . '/js/home-random.js', array(), filemtime( get_template_directory() . '/js/home-random.js' ), true );
 		wp_localize_script(
 			'dekiru-home-random',
 			'dekiruHomeRandom',
@@ -147,7 +147,7 @@ function dekiru_scripts() {
 	}
 
 	if ( is_page_template( 'template-birthdays.php' ) ) {
-		wp_enqueue_script( 'dekiru-birthdays', get_template_directory_uri() . '/js/birthdays.js', array(), null, true );
+		wp_enqueue_script( 'dekiru-birthdays', get_template_directory_uri() . '/js/birthdays.js', array(), filemtime( get_template_directory() . '/js/birthdays.js' ), true );
 		wp_localize_script(
 			'dekiru-birthdays',
 			'dekiruBirthdays',
@@ -600,3 +600,8 @@ require get_template_directory() . '/inc/acf-tools.php';
  * Field helpers for the game pages.
  */
 require get_template_directory() . '/inc/game-fields.php';
+
+/**
+ * The no-JavaScript lightbox (game screenshots and post galleries).
+ */
+require get_template_directory() . '/inc/lightbox.php';

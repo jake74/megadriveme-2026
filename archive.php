@@ -1,67 +1,52 @@
 <?php
 /**
- * The template for displaying Archive pages
+ * The template for displaying archive pages
  *
- * Used to display archive-type pages if nothing more specific matches a query.
- * For example, puts together date-based pages if no date.php file exists.
+ * Categories (including the review verdicts), tags, dates, authors and the
+ * Hardware listing. Results are grouped like search (games and hardware as
+ * cover grids, news as a dated list); the platform libraries have their own
+ * archive-<platform>.php templates.
  *
- * If you'd like to further customize these archive views, you may create a
- * new template file for each specific one. For example, Twenty Fourteen
- * already has tag.php for Tag archives, category.php for Category archives,
- * and author.php for Author archives.
+ * Category and tag archives include the game post types and every archive
+ * shows all its results on one page – see inc/template-functions.php.
  *
  * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
  *
  * @package dekiru
  */
 
-get_header(); ?>
+get_header();
 
-	<main id="content" class="site-content">
+global $wp_query;
+$total = count( $wp_query->posts );
+$description = get_the_archive_description();
+?>
 
-		<?php if ( have_posts() ) : ?>
+<main id="main" class="site-main">
+  <div class="cabinet-content search-content archive-content">
 
-		<header class="page-header">
-			<h1 class="page-title">
-				<?php
-				if ( is_day() ) {
-					/* translators: %s: Date. */
-					printf( __( 'Daily Archives: %s', 'dekiru' ), get_the_date() );
-				} elseif ( is_month() ) {
-					/* translators: %s: Date. */
-					printf( __( 'Monthly Archives: %s', 'dekiru' ), get_the_date( _x( 'F Y', 'monthly archives date format', 'dekiru' ) ) );
-				} elseif ( is_year() ) {
-					/* translators: %s: Date. */
-					printf( __( 'Yearly Archives: %s', 'dekiru' ), get_the_date( _x( 'Y', 'yearly archives date format', 'dekiru' ) ) );
-				} else {
-					_e( 'Archives', 'dekiru' );
-				}
-				?>
-			</h1>
-		</header>
+    <div class="search-header">
+      <h1 class="section-title">
+        <?php echo wp_kses_post( get_the_archive_title() ); ?>
+        <?php if ( $total ) : ?>
+          <span class="search-group-count"><?php echo esc_html( $total ); ?></span>
+        <?php endif; ?>
+      </h1>
+      <?php if ( $description ) : ?>
+        <div class="archive-description"><?php echo wp_kses_post( $description ); ?></div>
+      <?php endif; ?>
+    </div>
 
-			<?php
-			// Start the Loop.
-			while ( have_posts() ) :
-				the_post();
+    <?php if ( $total ) : ?>
+      <?php get_template_part( 'template-parts/partial', 'results', array( 'posts' => $wp_query->posts ) ); ?>
+    <?php else : ?>
+      <p class="search-none"><?php esc_html_e( 'Nothing here yet.', 'dekiru' ); ?></p>
+    <?php endif; ?>
 
-				/*
-					* Include the post format-specific template for the content. If you want
-					* to use this in a child theme, then include a file called content-___.php
-					* (where ___ is the post format) and that will be used instead.
-					*/
-				get_template_part( 'template-parts/content', get_post_format() );
+  </div>
+</main>
 
-				endwhile;
-				// Previous/next page navigation.
-				the_posts_navigation();
+<?php get_template_part( 'template-parts/showcase', null, array( 'post_type' => '' ) ); ?>
 
-			else :
-				// If no content, include the "No posts found" template.
-				get_template_part( 'template-parts/content', 'none' );
-
-			endif;
-			?>
-	</main>
 <?php
 get_footer();

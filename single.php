@@ -1,6 +1,8 @@
 <?php
 /**
- * The template for displaying all single posts
+ * The template for displaying single news posts
+ *
+ * Games and hardware have their own single-<type>.php templates.
  *
  * @link https://developer.wordpress.org/themes/basics/template-hierarchy/#single-post
  *
@@ -10,25 +12,16 @@
 get_header();
 ?>
 
-	<main id="main" class="site-main">
+  <main id="main" class="site-main">
+    <?php
+      while ( have_posts() ) :
+        the_post();
+        get_template_part( 'template-parts/content', get_post_type() );
+      endwhile;
+    ?>
+  </main>
 
-	<?php
-	while ( have_posts() ) :
-		the_post();
-
-		get_template_part( 'template-parts/content', get_post_type() );
-
-		the_post_navigation();
-
-		// If comments are open or we have at least one comment, load up the comment template.
-		if ( comments_open() || get_comments_number() ) :
-			comments_template();
-		endif;
-
-	endwhile; // End of the loop.
-	?>
-
-	</main>
+<?php get_template_part( 'template-parts/showcase', null, array( 'post_type' => '' ) ); ?>
 
 <?php
 get_footer();

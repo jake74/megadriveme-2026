@@ -13,7 +13,7 @@ $adjacent = $args['post'] ?? null;
 $direction = ( $args['direction'] ?? 'next' ) === 'prev' ? 'prev' : 'next';
 $platform = $args['platform'] ?? get_post_type();
 $label = 'prev' === $direction ? 'Previous' : 'Next';
-$cover_size = 'mega-cd' === $platform ? 'mcd_cover_archive' : 'md_cover_archive';
+$cover_size = 'mega-cd' === $platform ? 'mcd_cover_archive' : ( 'hardware' === $platform ? 'hardware_archive' : 'md_cover_archive' );
 
 if ( $adjacent instanceof WP_Post ) :
   $title = get_the_title( $adjacent );

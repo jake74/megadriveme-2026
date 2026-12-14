@@ -194,7 +194,8 @@ function renderMonthGroup(group) {
         + '<img src="' + escapeHtml(item.thumbnail_future_url) + '" alt="' + item.title + '" loading="lazy" />'
         + '</a>';
     } else {
-      futureThumbnailHtml = '<div class="no-thumbnail game-cover ' + escapeHtml(item.post_type) + '" data-post-type="' + escapeHtml(item.post_type) + '">'
+      // label (not slug) so the placeholder reads "Mega Drive", as on the library cards
+      futureThumbnailHtml = '<div class="no-thumbnail game-cover ' + escapeHtml(item.post_type) + '" data-post-type="' + escapeHtml(item.post_type_label) + '">'
         + '<span class="no-thumbnail-text">Missing from collection</span>'
         + '</div>';
     }

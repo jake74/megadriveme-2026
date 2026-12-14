@@ -1,11 +1,9 @@
 <?php
 /**
- * The main template file
+ * The main template file – the news listing (posts page, e.g. /updates/)
  *
- * This is the most generic template file in a WordPress theme
- * and one of the two required files for a theme (the other being style.css).
- * It is used to display a page when nothing more specific matches a query.
- * E.g., it puts together the home page when no home.php file exists.
+ * Same layout as search and the archives: heading with a grey total, then the
+ * posts as a list with a small image, date, title and excerpt.
  *
  * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
  *
@@ -14,87 +12,61 @@
 
 get_header();
 
-$news_count = "0";
-
+global $wp_query;
+$total = (int) $wp_query->found_posts;
+$title = is_home() && get_option( 'page_for_posts' ) ? get_the_title( get_option( 'page_for_posts' ) ) : __( 'News', 'dekiru' );
 ?>
 
+<main id="main" class="site-main">
+  <div class="cabinet-content search-content news-content">
 
-	<main id="main" class="site-main news-content">
-		<h1 class="section-title"><span>Latest</span> news</h1>
-	<?php
-	if ( have_posts() ) : ?>
+    <div class="search-header">
+      <h1 class="section-title">
+        <?php echo esc_html( $title ); ?>
+        <?php if ( $total ) : ?>
+          <span class="search-group-count"><?php echo esc_html( $total ); ?></span>
+        <?php endif; ?>
+      </h1>
+    </div>
 
-		<div class="news-cards">
-			<?php /* Start the Loop */
-			while ( have_posts() ) : the_post();
-				$news_count++;
-			?>
+    <?php if ( have_posts() ) : ?>
 
-				<article id="post-<?php the_ID(); ?>" <?php post_class( 'news-card news-card-' . $news_count ); ?>>
+      <ul class="news-list">
+        <?php while ( have_posts() ) : the_post(); ?>
+          <li class="news-item">
+            <a class="news-item-image" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
+              <?php
+                if ( has_post_thumbnail() ) {
+                  the_post_thumbnail( 'medium_large', array( 'alt' => '' ) );
+                }
+              ?>
+            </a>
+            <div class="news-item-text">
+              <time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'd.m.Y' ) ); ?></time>
+              <h2 class="news-item-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
+              <div class="news-item-excerpt"><?php the_excerpt(); ?></div>
+            </div>
+          </li>
+        <?php endwhile; ?>
+      </ul>
 
-					<div class="post-thumbnail">
-						<a href="<?php echo the_permalink(); ?>">
-							<?php 
-							if ($news_count == "1") {
-								the_post_thumbnail('large');
-							} elseif ( ($news_count == "2") || ($news_count == "3") ) {
-								the_post_thumbnail('medium_large');
-							} else {
-								the_post_thumbnail('medium');
-							} 
-							
-							if(get_the_post_thumbnail() == null) : ?>
-								<img src="<?php echo get_template_directory_uri(); ?>/assets/images/placeholder.png" alt="">
-							<?php endif; 
-							
-							?>
-						</a>
-					</div>
-					
-					<div class="post-details">
-						<header class="entry-header">
-							<div class="entry-meta">
-								<?php $post_date = get_the_date('d.m.y'); 
-									echo $post_date;
-								?>
-							</div>
-							<h2 class="entry-title">
-								<a href="<?php echo the_permalink(); ?>"><?php the_title(); ?></a>
-							</h2>
-						</header>
+      <?php
+        the_posts_navigation( array(
+          'prev_text' => esc_html__( 'Older news', 'dekiru' ),
+          'next_text' => esc_html__( 'Newer news', 'dekiru' ),
+        ) );
+      ?>
 
-						<div class="entry-content">
-							<?php
-							the_excerpt();
+    <?php else : ?>
 
-							wp_link_pages( array(
-								'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'dekiru' ),
-								'after'  => '</div>',
-							) );
-							?>
-						</div>
+      <p class="search-none"><?php esc_html_e( 'No news yet.', 'dekiru' ); ?></p>
 
-						<footer class="entry-footer">
-							<a href="<?php echo the_permalink(); ?>" class="cpg-button__block">
-								Read more <span> about <?php the_title(); ?></span>
-							</a>
-						</footer>
-					</div>
-				</article>
+    <?php endif; ?>
 
-			<?php endwhile; ?>
-		</div>
+  </div>
+</main>
 
-		<?php the_posts_navigation();
-
-	else :
-
-		get_template_part( 'template-parts/content', 'none' );
-
-	endif;
-	?>
-
-	</main>
+<?php get_template_part( 'template-parts/showcase', null, array( 'post_type' => '' ) ); ?>
 
 <?php
 get_footer();

@@ -2,10 +2,8 @@
 /**
  * The template for displaying all pages
  *
- * This is the template that displays all pages by default.
- * Please note that this is the WordPress construct of pages
- * and that other 'pages' on your WordPress site may use a
- * different template.
+ * Pages with their own template (home, birthdays, MD001 poster…) don't use
+ * this file.
  *
  * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
  *
@@ -15,12 +13,16 @@
 get_header();
 ?>
 
-	<main id="main" class="site-main">
+  <main id="main" class="site-main">
+    <?php
+      while ( have_posts() ) :
+        the_post();
+        get_template_part( 'template-parts/content', 'page' );
+      endwhile;
+    ?>
+  </main>
 
-		<h1><?php the_title(); ?></h1>
-		<?php echo the_content(); ?>
-
-	</main>
+<?php get_template_part( 'template-parts/showcase', null, array( 'post_type' => '' ) ); ?>
 
 <?php
 get_footer();

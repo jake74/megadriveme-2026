@@ -34,7 +34,7 @@ __Recommended plugins__
 
 ## Game pages (Mega Drive, Mega CD, 32X)
 
-* `single-mega-drive.php`, `single-mega-cd.php` and `single-32x.php` are thin wrappers around `template-parts/partial-game-single.php`.
+* `single-mega-drive.php`, `single-mega-cd.php`, `single-32x.php` and `single-hardware.php` are thin wrappers around `template-parts/partial-game-single.php`. Hardware pages use the post content as the overview and hide Comment and Verdict unless set.
 * `template-parts/partial-game-adjacent.php` prints the previous / next covers in the title row (empty dashed slot for the first or last game).
 * Layout sits on the theme's 12-column grid: details cols 1–8, media cols 10–12.
 * Styles: `sass/layout/_game-page.scss`, `_game-cover.scss` (cover panel, untouched cart/jewel case styles), `_icons.scss`, `_lightbox.scss`.
@@ -56,10 +56,15 @@ The three field groups grew up separately, so the template reads the current fie
 * Genre is reduced to a three-letter code for the icon (32X's `SHT` maps to `stg`).
 * The verdict badge comes from the review category (Must have, Worth a play, Fans of genre, Language barrier, Do not touch); no category shows "Not yet reviewed".
 * Older Mega CD values saved as the string `"null"` are treated as empty.
+* When the Overview Source field (`source`) is filled, the overview ends with "Source: Wikipedia" (or the site's name) linking to it – `mdme_game_source()`.
+* Screenshots were restored from the live site's attachments in December 2026 (233 games), so the old `screenshot1`–`6` fallback is rarely needed.
 
-### Screenshot lightbox
+### Lightbox – `inc/lightbox.php`
 
-No JavaScript: each thumbnail opens a native popover (`popovertarget`), and each popover is a CSS scroll-snap carousel starting at that screenshot. Swipe, scroll or use the arrow keys; `::scroll-button` arrows show in Chrome 135+. Images are lazy-loaded.
+No JavaScript: each thumbnail opens a native popover (`popovertarget`), and each popover is a CSS scroll-snap carousel starting at that image. Swipe, scroll or use the arrow keys; `::scroll-button` arrows show in Chrome 135+. Images are lazy-loaded.
+
+* `mdme_lightbox()` prints the popovers for a set of images; the game screenshots use it.
+* `[gallery]` shortcodes in posts are rendered through it too (`post_gallery` filter), so thumbnails open the lightbox rather than the bare image file. Photos use the `large` size with smooth scaling; screenshots scale with crisp pixels. Galleries set to `link="none"` are left to WordPress.
 
 ### Full-screen cover
 
@@ -73,6 +78,16 @@ Clicking the cover toggles `.full-screen` (`js/scripts.js`). Desktop animates wi
 * `searchform.php`: in the header the field stays collapsed to the icon until hovered or clicked, then fills its grid cell. No JavaScript.
 
 
+## Archives, news and pages
+
+* `archive.php` (categories, tags, dates, authors, hardware) uses the same grouped results as search – `template-parts/partial-results.php`.
+* `index.php` (Updates) is a list of image, date, title and excerpt; posts (`single.php`, `template-parts/content.php`) and pages use `sass/layout/_article.scss`.
+* `poster_landing.php` – the MD001 poster page (photos from the `photos` repeater, then the featured image).
+* `404.php` – three random shelves of covers (`js/home-random.js`).
+* Birthdays: covers without an image show the platform placeholder at cover proportions, as on the library pages.
+* The library's arrow pagination is scoped to `.posts-navigation`, so post navigation and Older / Newer links stay plain text.
+
+
 ## ACF
 
 After pulling, sync the field groups under **Custom Fields → Field Groups → Sync available**:
@@ -80,3 +95,4 @@ After pulling, sync the field groups under **Custom Fields → Field Groups → 
 * **Mega CD** – adds Japanese, EU and US titles, Screenshots and Videos repeaters (old `screenshot1`–`6` / `youtube` fields kept, relabelled "old").
 * **32X** – adds Screenshots and Videos repeaters.
 * **Hardware** – location changed from `post` to the `hardware` post type.
+* **MD001 poster** (new) – `photos` repeater and `buy_link`, on the MD001 poster page template.

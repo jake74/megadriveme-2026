@@ -18,6 +18,22 @@
   .no-thumbnail-text {
     display: none;
   }
+
+  // missing covers: same look as the library pages – logo about a third of
+  // the card's width – with the logo and label scaling with the card
+  .no-thumbnail.game-cover {
+    width: 100%;
+    container-type: inline-size;
+    background-size: 34% auto;
+    background-position: center 45%;
+
+    &::after {
+      font-size: 9cqw;
+      line-height: 1;
+      padding-bottom: 7cqw;
+      box-sizing: border-box;
+    }
+  }
 }
 
 .birthdays-today-date {
@@ -55,6 +71,19 @@
       width: 100%;
       height: auto;
       object-fit: cover;
+    }
+
+    // covers fill their box like the library cards, so the grey logo
+    // background and label never show underneath a cover image
+    .game-cover {
+      width: 100%;
+      height: auto; // let the cover's aspect ratio set the height, not the title's
+
+      img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+      }
     }
   }
 }

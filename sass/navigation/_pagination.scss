@@ -10,47 +10,52 @@
   margin-bottom: var(--gap);
 }
 
-.nav-links {
-  grid-column: 11 / span 2;
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap);
+// The arrow buttons belong to the library pagination (the_posts_navigation on
+// the platform archives) only; scoped so they don't reach the post navigation
+// on articles or the Older/Newer links on Updates.
+.posts-navigation {
+  .nav-links {
+    grid-column: 11 / span 2;
+  	display: grid;
+  	grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
 
-  > * {
-    grid-column: span 1;
-  }
+    > * {
+      grid-column: span 1;
+    }
 
-  a {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 22/40;
-    // background: url(assets/images/nav-arrow.svg) center center no-repeat;
-    // background-size: 100% auto;
-    background-color: $color_md-light-grey;
-    text-indent: -9999px;
-    mask-image: url(assets/images/nav-arrow.svg);
-    mask-repeat: no-repeat;
-    mask-position: center center;
-    mask-size: 100% auto;
-    transition: background-color 0.2s ease-in-out;
+    a {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 22/40;
+      // background: url(assets/images/nav-arrow.svg) center center no-repeat;
+      // background-size: 100% auto;
+      background-color: $color_md-light-grey;
+      text-indent: -9999px;
+      mask-image: url(assets/images/nav-arrow.svg);
+      mask-repeat: no-repeat;
+      mask-position: center center;
+      mask-size: 100% auto;
+      transition: background-color 0.2s ease-in-out;
 
-    &:hover {
-      background-color: $color_md-green;
+      &:hover {
+        background-color: $color_md-green;
+      }
     }
   }
-}
 
-.nav-next {
-  grid-column: 1 /span 1;
-  grid-row: 1;
+  .nav-next {
+    grid-column: 1 /span 1;
+    grid-row: 1;
 
-  a {
-    transform: scaleX(-1);
+    a {
+      transform: scaleX(-1);
+    }
   }
-}
 
-.nav-previous {
-  grid-row: 1;
-  grid-column: 3 /span 1;
+  .nav-previous {
+    grid-row: 1;
+    grid-column: 3 /span 1;
+  }
 }

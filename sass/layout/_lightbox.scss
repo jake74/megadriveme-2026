@@ -3,7 +3,7 @@
 @use "../mixins/mq" as mq;
 
 // Screenshot lightbox – native popovers (no JavaScript).
-// Markup: template-parts/partial-game-single.php
+// Markup: inc/lightbox.php (game screenshots and post galleries)
 
 .game-gallery-thumb {
   display: block;
@@ -160,6 +160,12 @@
   min-width: min(calc(100% - 80px), 640px);
   object-fit: contain;
   image-rendering: pixelated;
+}
+
+// post galleries are photos: no pixel scaling, and no stretching small ones up
+.lightbox-photos .lightbox-image {
+  min-width: 0;
+  image-rendering: auto;
 }
 
 .lightbox-count {

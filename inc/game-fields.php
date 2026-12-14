@@ -31,6 +31,10 @@ function mdme_game_platform( $platform ) {
 			'label'   => 'Super 32X',
 			'library' => 'Super 32X library',
 		),
+		'hardware'   => array(
+			'label'   => 'Hardware',
+			'library' => 'All hardware',
+		),
 	);
 
 	return $platforms[ $platform ] ?? $platforms['mega-drive'];
@@ -232,4 +236,38 @@ function mdme_game_price( $price ) {
 	}
 
 	return '¥' . $price;
+}
+
+/**
+ * Where the overview was taken from: the "Overview Source" field (name `source`).
+ *
+ * Mega Drive stores a URL; Mega CD and 32X use a text field that normally holds
+ * a URL too, but may hold a plain name. Returns ['url' => '', 'label' => ''],
+ * or an empty array when there's no source.
+ */
+function mdme_game_source( $post_id = false ) {
+	$source = trim( (string) mdme_game_field( 'source', $post_id ) );
+	if ( '' === $source ) {
+		return array();
+	}
+
+	if ( ! preg_match( '#^https?://#i', $source ) ) {
+		return array( 'url' => '', 'label' => $source );
+	}
+
+	$host = strtolower( (string) wp_parse_url( $source, PHP_URL_HOST ) );
+	if ( '' === $host ) {
+		return array();
+	}
+
+	if ( false !== strpos( $host, 'wikipedia.org' ) ) {
+		$label = 'Wikipedia';
+	} else {
+		$label = preg_replace( '/^www\./', '', $host );
+	}
+
+	// old entries were saved as http://
+	$url = preg_replace( '#^http://([a-z]+\.)?wikipedia\.org#i', 'https://$1wikipedia.org', $source );
+
+	return array( 'url' => $url, 'label' => $label );
 }

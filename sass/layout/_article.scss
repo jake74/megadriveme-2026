@@ -1,0 +1,310 @@
+@use "../mixins/mixins-master" as mixins;
+@use "../variables-site/variables-site" as *;
+@use "../mixins/mq" as mq;
+@use 'sass:color';
+
+// News posts and plain pages (template-parts/content.php, content-page.php).
+// Same 12-column grid as the game page; the text runs on cols 1–8.
+
+.article {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap-double) var(--gap);
+  padding-bottom: var(--gap-double);
+
+  > * {
+    grid-column: 1 / span 12;
+
+    @include mq.mq($from: mediumlarge) {
+      grid-column: 1 / span 8;
+    }
+  }
+}
+
+.article-meta {
+  margin: 0 0 var(--gap-half);
+  color: $color_md-grey;
+  font-size: 0.875rem;
+
+  a {
+    color: $color_md-grey;
+    text-decoration: none;
+
+    &:hover {
+      color: $color_md-red;
+    }
+  }
+}
+
+.article-meta-sep {
+  margin: 0 0.35em;
+  color: $color_md-light-grey;
+}
+
+.article-title {
+  margin: 0;
+  font-size: clamp(2.375rem, 4vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.article-image {
+  margin: 0;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.article-content {
+  font-size: 1rem;
+  line-height: 1.65;
+
+  p {
+    margin-bottom: 1em;
+  }
+
+  h2,
+  h3,
+  h4 {
+    margin: 1.5em 0 0.5em;
+    font-weight: 200;
+    letter-spacing: 0;
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  h4 {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  a {
+    color: $color_black;
+    text-decoration: underline;
+    text-decoration-color: $color_md-red;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      color: $color_md-red;
+    }
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 1em;
+    padding-left: 1.25em;
+  }
+
+  blockquote {
+    margin: 1.5em 0;
+    padding-left: var(--gap);
+    border-left: 3px solid $color_md-red;
+    font-size: 1.125rem;
+  }
+
+  figure,
+  .wp-caption {
+    max-width: 100%;
+    margin: 1.5em 0;
+  }
+
+  .wp-caption-text,
+  figcaption {
+    margin-top: 0.5em;
+    color: $color_md-grey;
+    font-size: 0.875rem;
+  }
+
+  iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+  }
+
+  // WordPress [gallery] shortcode: square grid on the gap scale
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-half);
+    margin: 1.5em 0;
+
+    @include mq.mq($from: medium) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    br {
+      display: none;
+    }
+  }
+
+  .gallery-item {
+    width: auto !important; // beats the inline style WordPress prints
+    max-width: none;
+    margin: 0 !important;
+  }
+
+  .gallery-icon {
+    margin: 0;
+
+    a,
+    .gallery-thumb {
+      display: block;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background-color: $color_md-light-grey;
+    }
+
+    .gallery-thumb {
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      cursor: zoom-in;
+
+      img {
+        transition: opacity 0.2s ease-in-out;
+      }
+
+      &:hover img {
+        opacity: 0.85;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $color_md-red;
+        outline-offset: 2px;
+      }
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0 !important;
+    }
+  }
+}
+
+.article-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-half);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-block;
+    padding: 4px 10px;
+    background-color: $color__background-screen;
+    color: $color_black;
+    font-size: 0.875rem;
+    text-decoration: none;
+
+    &:hover {
+      background-color: $color_md-light-grey;
+    }
+  }
+}
+
+.article .post-navigation {
+  margin: 0;
+  padding-top: var(--gap);
+  border-top: 1px solid $color_md-light-grey;
+
+  .nav-links {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--gap);
+  }
+
+  .nav-next {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  a {
+    display: block;
+    color: $color_black;
+    text-decoration: none;
+
+    &:hover .nav-title {
+      color: $color_md-red;
+    }
+  }
+
+  .nav-label {
+    display: block;
+    margin-bottom: 4px;
+    color: $color_md-grey;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// MD001 poster page (poster_landing.php)
+
+.poster {
+  .poster-title-sub {
+    font-weight: 200;
+  }
+
+  .poster-buy {
+    display: inline-block;
+    margin-top: var(--gap);
+    padding: 10px 20px;
+    background-color: $color_black;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    @include mixins.font-smoothing();
+    transition: background-color 0.2s ease-in-out;
+
+    &:hover,
+    &:focus {
+      background-color: $color_md-red;
+      color: white;
+    }
+  }
+
+  .game-specs a {
+    color: $color_black;
+    text-decoration-color: $color_md-red;
+    text-underline-offset: 0.2em;
+  }
+
+  .poster-credits {
+    color: $color_md-grey;
+    font-size: 0.875rem;
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: $color_md-grey;
+    }
+  }
+}

@@ -9,6 +9,7 @@
 
 $platform = $args['platform'] ?? get_post_type();
 $platform_info = mdme_game_platform( $platform );
+$is_hardware = 'hardware' === $platform; // hardware items: no game fields, text lives in the post content
 
 $jpn_title = mdme_game_field('japanese_title');
 $aka = mdme_game_field('aka');
@@ -33,6 +34,10 @@ $euro_title = mdme_game_field('euro');
 $usa_title = mdme_game_field('usa');
 
 $overview = mdme_game_field('overview');
+$overview_source = $overview ? mdme_game_source() : array();
+if ( ! $overview && $is_hardware && get_the_content() ) {
+  $overview = apply_filters( 'the_content', get_the_content() );
+}
 $comment = mdme_game_field('comment');
 $notes = mdme_game_field( array( 'note', 'notes' ) );
 
@@ -181,19 +186,30 @@ $rotate = ( wp_rand( 0, 40 ) / 10 ) - 1.5;
         <h2 class="sub-title">Overview</h2>
         <?php if ( $overview ) : ?>
           <?php echo wp_kses_post( $overview ); ?>
+          <?php if ( $overview_source ) : ?>
+            <p class="overview-source">Source:
+              <?php if ( $overview_source['url'] ) : ?>
+                <a href="<?php echo esc_url( $overview_source['url'] ); ?>" rel="noopener" target="_blank"><?php echo esc_html( $overview_source['label'] ); ?></a>
+              <?php else : ?>
+                <?php echo esc_html( $overview_source['label'] ); ?>
+              <?php endif; ?>
+            </p>
+          <?php endif; ?>
         <?php else : ?>
           <p class="awaiting">Awaiting overview.</p>
         <?php endif; ?>
       </section>
 
-      <section class="author-comment">
-        <h2 class="sub-title">Comment</h2>
-        <?php if ( $comment ) : ?>
-          <?php echo wp_kses_post( $comment ); ?>
-        <?php else : ?>
-          <p class="awaiting">Awaiting author comments.</p>
-        <?php endif; ?>
-      </section>
+      <?php if ( $comment || ! $is_hardware ) : ?>
+        <section class="author-comment">
+          <h2 class="sub-title">Comment</h2>
+          <?php if ( $comment ) : ?>
+            <?php echo wp_kses_post( $comment ); ?>
+          <?php else : ?>
+            <p class="awaiting">Awaiting author comments.</p>
+          <?php endif; ?>
+        </section>
+      <?php endif; ?>
 
       <?php if ( $notes ) : ?>
         <section class="author-notes">
@@ -202,6 +218,7 @@ $rotate = ( wp_rand( 0, 40 ) / 10 ) - 1.5;
         </section>
       <?php endif; ?>
 
+      <?php if ( ! $is_hardware || 'not_yet_reviewed' !== $verdict['slug'] ) : ?>
       <section class="verdict">
         <h2 class="sub-title">Verdict</h2>
         <?php if ( $verdict['url'] ) : ?>
@@ -210,6 +227,7 @@ $rotate = ( wp_rand( 0, 40 ) / 10 ) - 1.5;
           <span class="verdict-badge <?php echo esc_attr( $verdict['slug'] ); ?>"><?php echo esc_html( $verdict['name'] ); ?></span>
         <?php endif; ?>
       </section>
+      <?php endif; ?>
 
     </div>
 
@@ -227,18 +245,14 @@ $rotate = ( wp_rand( 0, 40 ) / 10 ) - 1.5;
         <section class="entry-screenshots">
           <h2 class="sub-title">Screenshots</h2>
           <?php
-            // Lightbox: native popovers + a CSS scroll-snap carousel, no JavaScript.
-            // Each thumbnail opens its own popover (slides start at that screenshot);
-            // the browser handles Esc, click-outside and focus.
-            $shot_count = count( $screenshot_ids );
-            $shot_id = static function ( $i ) use ( $shot_count ) {
-              return 'shot-' . get_the_ID() . '-' . ( ( $i + $shot_count ) % $shot_count );
-            };
+            // Lightbox: native popovers + a CSS scroll-snap carousel, no JavaScript (inc/lightbox.php).
+            $shot_count  = count( $screenshot_ids );
+            $shot_prefix = 'shot-' . get_the_ID();
           ?>
           <ul class="game-gallery">
             <?php foreach ( $screenshot_ids as $i => $screenshot_id ) : ?>
               <li>
-                <button type="button" class="game-gallery-thumb" popovertarget="<?php echo esc_attr( $shot_id( $i ) ); ?>">
+                <button type="button" class="game-gallery-thumb" popovertarget="<?php echo esc_attr( mdme_lightbox_id( $shot_prefix, $i, $shot_count ) ); ?>">
                   <?php echo wp_get_attachment_image( $screenshot_id, 'screenshot', false, array( 'loading' => 'lazy' ) ); ?>
                   <span class="screen-reader-text">View screenshot <?php echo esc_html( ( $i + 1 ) . ' of ' . $shot_count ); ?></span>
                 </button>
@@ -246,24 +260,7 @@ $rotate = ( wp_rand( 0, 40 ) / 10 ) - 1.5;
             <?php endforeach; ?>
           </ul>
 
-          <?php foreach ( $screenshot_ids as $i => $screenshot_id ) : ?>
-            <div class="lightbox" id="<?php echo esc_attr( $shot_id( $i ) ); ?>" popover aria-label="Screenshots">
-              <?php // a scroll-snap carousel that starts at this screenshot; swipe, scroll or use the arrow keys ?>
-              <ul class="lightbox-track" tabindex="0" autofocus>
-                <?php for ( $k = 0; $k < $shot_count; $k++ ) :
-                  $j = ( $i + $k ) % $shot_count;
-                ?>
-                  <li class="lightbox-slide">
-                    <?php echo wp_get_attachment_image( $screenshot_ids[ $j ], 'full', false, array( 'loading' => 'lazy', 'class' => 'lightbox-image' ) ); ?>
-                    <?php if ( $shot_count > 1 ) : ?>
-                      <span class="lightbox-count"><?php echo esc_html( ( $j + 1 ) . ' / ' . $shot_count ); ?></span>
-                    <?php endif; ?>
-                  </li>
-                <?php endfor; ?>
-              </ul>
-              <button type="button" class="lightbox-close" popovertarget="<?php echo esc_attr( $shot_id( $i ) ); ?>" popovertargetaction="hide"><span class="screen-reader-text">Close</span></button>
-            </div>
-          <?php endforeach; ?>
+          <?php echo mdme_lightbox( $screenshot_ids, $shot_prefix, array( 'label' => 'Screenshots' ) ); // phpcs:ignore -- built from escaped parts ?>
         </section>
       <?php endif; ?>
     </div>

@@ -1,59 +1,68 @@
 <?php
 /**
- * Template part for displaying posts
+ * Template part for a single news post (single.php)
+ *
+ * Title and date, featured image, then the text on the 8-column content
+ * width. Review verdict categories are left out of the meta line.
  *
  * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
  *
  * @package dekiru
  */
 
+$verdict_slugs = array( 'must_have', 'worth_a_play', 'fans_of_genre', 'language_barrier', 'do_not_touch', 'not_yet_reviewed', 'uncategorized' );
+$categories = array_filter(
+  get_the_category(),
+  static function ( $category ) use ( $verdict_slugs ) {
+    return ! in_array( $category->slug, $verdict_slugs, true );
+  }
+);
+$tags = get_the_tags();
 ?>
 
-<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-	<header class="entry-header">
-		<?php
-		if ( is_singular() ) :
-			the_title( '<h1 class="entry-title">', '</h1>' );
-		else :
-			the_title( '<h2 class="entry-title"><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">', '</a></h2>' );
-		endif;
+<article id="post-<?php the_ID(); ?>" <?php post_class( 'article' ); ?>>
+  <header class="article-header">
+    <p class="article-meta">
+      <time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'd.m.Y' ) ); ?></time>
+      <?php foreach ( $categories as $category ) : ?>
+        <span class="article-meta-sep">·</span>
+        <a href="<?php echo esc_url( get_category_link( $category ) ); ?>"><?php echo esc_html( $category->name ); ?></a>
+      <?php endforeach; ?>
+    </p>
+    <?php the_title( '<h1 class="article-title">', '</h1>' ); ?>
+  </header>
 
-		if ( 'post' === get_post_type() ) :
-			?>
-			<div class="entry-meta">
-				<?php
-				dekiru_posted_on();
-				dekiru_posted_by();
-				?>
-			</div><!-- .entry-meta -->
-		<?php endif; ?>
-	</header><!-- .entry-header -->
+  <?php if ( has_post_thumbnail() ) : ?>
+    <figure class="article-image">
+      <?php the_post_thumbnail( 'large' ); ?>
+    </figure>
+  <?php endif; ?>
 
-	<?php dekiru_post_thumbnail(); ?>
+  <div class="article-content">
+    <?php
+      the_content();
 
-	<div class="entry-content">
-		<?php
-		the_content( sprintf(
-			wp_kses(
-				/* translators: %s: Name of current post. Only visible to screen readers */
-				__( 'Continue reading<span class="screen-reader-text"> "%s"</span>', 'dekiru' ),
-				array(
-					'span' => array(
-						'class' => array(),
-					),
-				)
-			),
-			get_the_title()
-		) );
+      wp_link_pages( array(
+        'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'dekiru' ),
+        'after'  => '</div>',
+      ) );
+    ?>
+  </div>
 
-		wp_link_pages( array(
-			'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'dekiru' ),
-			'after'  => '</div>',
-		) );
-		?>
-	</div><!-- .entry-content -->
+  <footer class="article-footer">
+    <?php if ( $tags ) : ?>
+      <ul class="article-tags">
+        <?php foreach ( $tags as $tag ) : ?>
+          <li><a href="<?php echo esc_url( get_tag_link( $tag ) ); ?>"><?php echo esc_html( $tag->name ); ?></a></li>
+        <?php endforeach; ?>
+      </ul>
+    <?php endif; ?>
 
-	<footer class="entry-footer">
-		<?php dekiru_entry_footer(); ?>
-	</footer><!-- .entry-footer -->
-</article><!-- #post-<?php the_ID(); ?> -->
+    <?php
+      the_post_navigation( array(
+        'prev_text' => '<span class="nav-label">' . esc_html__( 'Previous', 'dekiru' ) . '</span> <span class="nav-title">%title</span>',
+        'next_text' => '<span class="nav-label">' . esc_html__( 'Next', 'dekiru' ) . '</span> <span class="nav-title">%title</span>',
+      ) );
+    ?>
+  </footer>
+</article>

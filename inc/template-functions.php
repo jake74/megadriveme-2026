@@ -108,19 +108,38 @@ add_filter( 'wpseo_metabox_prio', 'move_yoast_to_bottom');
 add_action( 'send_headers', 'send_frame_options_header', 10, 0 );
 
 /**
- * Search: return every match on one page so search.php can group results
- * by platform. Capped at 300 to keep a very broad search cheap.
+ * Search and archives: return every match on one page so the templates can
+ * group results by type (template-parts/partial-results.php). Capped at 300
+ * to keep a very broad listing cheap.
+ *
+ * Category and tag archives also include the games and hardware, so the
+ * review verdict categories ("Must have"…) list their games.
+ * The platform libraries (archive-<platform>.php) keep their own paging.
  */
 function mdme_search_all_results( $query ) {
-	if ( is_admin() || ! $query->is_main_query() || ! $query->is_search() ) {
+	if ( is_admin() || ! $query->is_main_query() ) {
 		return;
 	}
 
-	$query->set( 'post_type', array( 'mega-drive', 'mega-cd', '32x', 'hardware', 'post', 'page' ) );
+	$all_types = array( 'mega-drive', 'mega-cd', '32x', 'hardware', 'post', 'page' );
+
+	if ( $query->is_search() ) {
+		$query->set( 'post_type', $all_types );
+	} elseif ( $query->is_category() || $query->is_tag() ) {
+		$query->set( 'post_type', array( 'mega-drive', 'mega-cd', '32x', 'hardware', 'post' ) );
+	} elseif ( ! ( $query->is_date() || $query->is_author() || $query->is_post_type_archive( 'hardware' ) ) ) {
+		return;
+	}
+
 	$query->set( 'posts_per_page', 300 );
 	$query->set( 'no_found_rows', true );
 }
 add_action( 'pre_get_posts', 'mdme_search_all_results' );
+
+/**
+ * Archive titles without the "Category:" / "Tag:" / "Year:" prefix.
+ */
+add_filter( 'get_the_archive_title_prefix', '__return_empty_string' );
 
 /**
  * Search: also match the game title fields and publisher stored in ACF.

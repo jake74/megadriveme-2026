@@ -6,7 +6,12 @@
 .showcase {
   // display: none;
   background-color: $color_black;
-  z-index: 999;
+  // phones: scroll behind the sticky header (z-index 500)
+  z-index: 1;
+
+  @include mq.mq($from: medium) {
+    z-index: 999;
+  }
 
   .showcase-content {
     position: sticky;
