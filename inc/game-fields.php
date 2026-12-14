@@ -257,7 +257,8 @@ function mdme_game_price( $price ) {
  *
  * Mega Drive stores a URL; Mega CD and 32X use a text field that normally holds
  * a URL too, but may hold a plain name. Returns ['url' => '', 'label' => ''],
- * or an empty array when there's no source.
+ * plus 'article', 'licence' and 'licence_url' for Wikipedia, or an empty array
+ * when there's no source.
  */
 function mdme_game_source( $post_id = false ) {
 	$source = trim( (string) mdme_game_field( 'source', $post_id ) );
@@ -274,14 +275,22 @@ function mdme_game_source( $post_id = false ) {
 		return array();
 	}
 
-	if ( false !== strpos( $host, 'wikipedia.org' ) ) {
-		$label = 'Wikipedia';
-	} else {
-		$label = preg_replace( '/^www\./', '', $host );
-	}
-
 	// old entries were saved as http://
 	$url = preg_replace( '#^http://([a-z]+\.)?wikipedia\.org#i', 'https://$1wikipedia.org', $source );
 
-	return array( 'url' => $url, 'label' => $label );
+	if ( false !== strpos( $host, 'wikipedia.org' ) ) {
+		// Wikipedia text is CC BY-SA 4.0: credit the article and name the licence
+		$path    = (string) wp_parse_url( $url, PHP_URL_PATH );
+		$article = str_replace( '_', ' ', rawurldecode( preg_replace( '#^.*/wiki/#', '', $path ) ) );
+
+		return array(
+			'url'         => $url,
+			'label'       => 'Wikipedia',
+			'article'     => $article,
+			'licence'     => 'CC BY-SA 4.0',
+			'licence_url' => 'https://creativecommons.org/licenses/by-sa/4.0/',
+		);
+	}
+
+	return array( 'url' => $url, 'label' => preg_replace( '/^www\./', '', $host ) );
 }

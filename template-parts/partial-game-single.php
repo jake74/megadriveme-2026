@@ -187,6 +187,14 @@ $rotate = ( wp_rand( 0, 40 ) / 10 ) - 1.5;
         <?php if ( $overview ) : ?>
           <?php echo wp_kses_post( $overview ); ?>
           <?php if ( $overview_source ) : ?>
+            <?php if ( ! empty( $overview_source['licence'] ) ) : ?>
+              <p class="overview-source">
+                Text from the Wikipedia article
+                <a href="<?php echo esc_url( $overview_source['url'] ); ?>" rel="noopener" target="_blank">“<?php echo esc_html( $overview_source['article'] ); ?>”</a>,
+                licensed under
+                <a href="<?php echo esc_url( $overview_source['licence_url'] ); ?>" rel="license noopener" target="_blank"><?php echo esc_html( $overview_source['licence'] ); ?></a>.
+              </p>
+            <?php else : ?>
             <p class="overview-source">Source:
               <?php if ( $overview_source['url'] ) : ?>
                 <a href="<?php echo esc_url( $overview_source['url'] ); ?>" rel="noopener" target="_blank"><?php echo esc_html( $overview_source['label'] ); ?></a>
@@ -194,6 +202,7 @@ $rotate = ( wp_rand( 0, 40 ) / 10 ) - 1.5;
                 <?php echo esc_html( $overview_source['label'] ); ?>
               <?php endif; ?>
             </p>
+            <?php endif; ?>
           <?php endif; ?>
         <?php else : ?>
           <p class="awaiting">Awaiting overview.</p>

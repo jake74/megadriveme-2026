@@ -56,7 +56,7 @@ The three field groups grew up separately, so the template reads the current fie
 * Genre is reduced to a three-letter code for the icon (32X's `SHT` maps to `stg`).
 * The verdict badge comes from the review category (Must have, Worth a play, Fans of genre, Language barrier, Do not touch); no category shows "Not yet reviewed".
 * Older Mega CD values saved as the string `"null"` are treated as empty.
-* When the Overview Source field (`source`) is filled, the overview ends with "Source: Wikipedia" (or the site's name) linking to it – `mdme_game_source()`.
+* When the Overview Source field (`source`) is filled, the overview ends with a credit – `mdme_game_source()`. For Wikipedia: "Text from the Wikipedia article “…”, licensed under CC BY-SA 4.0", linking the article and the licence, as the licence asks. Other sources show "Source:" and the site’s name.
 * Screenshots were restored from the live site's attachments in December 2026 (233 games), so the old `screenshot1`–`6` fallback is rarely needed.
 * Empty overviews were filled from English Wikipedia in December 2026 (Plot section, else the opening summary; only articles in the platform's Wikipedia category), with the article in `source`. Games without a confident match were left empty.
 
