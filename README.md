@@ -32,6 +32,12 @@ __Recommended plugins__
 * Regenerate Thumbnails
 
 
+## Fonts and showcase
+
+* Japanese text (`[lang="ja"]`, and the fallback after Helvetica Neue) uses **M PLUS 1**: self-hosted WOFF2 in `assets/fonts/MPLUS1-*.woff2` (300, 400, 700, 800), cut from Google Fonts' variable font, SIL Open Font License (details embedded in each file). The older LINE Seed JP files are still in `assets/fonts` but no longer used.
+* Showcase carousel (`template-parts/showcase.php`, Swiper fade): `_showcase.scss` clips the container and shows only the first slide until Swiper adds `swiper-initialized`, so the slides don't flash across the page while the script loads.
+
+
 ## Game pages (Mega Drive, Mega CD, 32X)
 
 * `single-mega-drive.php`, `single-mega-cd.php`, `single-32x.php` and `single-hardware.php` are thin wrappers around `template-parts/partial-game-single.php`. Hardware pages use the post content as the overview and hide Comment and Verdict unless set.

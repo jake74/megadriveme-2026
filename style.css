@@ -1366,6 +1366,10 @@ body.single-32x .main-navigation li._32x a {
   left: 0;
   width: 100%;
   height: 100%;
+  overflow: hidden;
+}
+.showcase .showcase-content:not(.swiper-initialized) .swiper-slide + .swiper-slide {
+  display: none;
 }
 .showcase .swiper-wrapper {
   -webkit-box-align: stretch;

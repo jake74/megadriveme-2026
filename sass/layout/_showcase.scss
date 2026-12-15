@@ -19,6 +19,14 @@
     left: 0;
     width: 100%;
     height: 100%;
+    // Swiper's own stylesheet clips '.swiper', which this container isn't, so clip here:
+    // otherwise the row of slides spills across the page until the script has run
+    overflow: hidden;
+
+    // before Swiper starts, show only the first slide where it will sit
+    &:not(.swiper-initialized) .swiper-slide + .swiper-slide {
+      display: none;
+    }
   }
 
   .swiper-wrapper {
