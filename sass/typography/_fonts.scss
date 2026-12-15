@@ -6,31 +6,32 @@
   font-display: swap; 
 }
 
+// M PLUS 1 (SIL Open Font License 1.1), static weights cut from Google Fonts' variable font
 @font-face {
-  font-display: swap; 
-  font-family: 'Seed';
+  font-display: swap;
+  font-family: 'M PLUS 1';
   font-style: normal;
   font-weight: 300;
-  src: url('assets/fonts/LINESeedJP_OTF_Th.woff2') format('woff2'); 
+  src: url('assets/fonts/MPLUS1-Light.woff2') format('woff2');
 }
 @font-face {
-  font-display: swap; 
-  font-family: 'Seed';
+  font-display: swap;
+  font-family: 'M PLUS 1';
   font-style: normal;
   font-weight: 400;
-  src: url('assets/fonts/LINESeedJP_OTF_Rg.woff2') format('woff2'); 
+  src: url('assets/fonts/MPLUS1-Regular.woff2') format('woff2');
 }
 @font-face {
-  font-display: swap; 
-  font-family: 'Seed';
+  font-display: swap;
+  font-family: 'M PLUS 1';
   font-style: normal;
   font-weight: 700;
-  src: url('assets/fonts/LINESeedJP_OTF_Bd.woff2') format('woff2'); 
+  src: url('assets/fonts/MPLUS1-Bold.woff2') format('woff2');
 }
 @font-face {
-  font-display: swap; 
-  font-family: 'Seed';
+  font-display: swap;
+  font-family: 'M PLUS 1';
   font-style: normal;
   font-weight: 800;
-  src: url('assets/fonts/LINESeedJP_OTF_Eb.woff2') format('woff2'); 
+  src: url('assets/fonts/MPLUS1-ExtraBold.woff2') format('woff2');
 }

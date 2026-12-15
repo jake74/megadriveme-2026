@@ -17,34 +17,34 @@ Text Domain: dekiru
 }
 @font-face {
   font-display: swap;
-  font-family: "Seed";
+  font-family: "M PLUS 1";
   font-style: normal;
   font-weight: 300;
-  src: url("assets/fonts/LINESeedJP_OTF_Th.woff2") format("woff2");
+  src: url("assets/fonts/MPLUS1-Light.woff2") format("woff2");
 }
 @font-face {
   font-display: swap;
-  font-family: "Seed";
+  font-family: "M PLUS 1";
   font-style: normal;
   font-weight: 400;
-  src: url("assets/fonts/LINESeedJP_OTF_Rg.woff2") format("woff2");
+  src: url("assets/fonts/MPLUS1-Regular.woff2") format("woff2");
 }
 @font-face {
   font-display: swap;
-  font-family: "Seed";
+  font-family: "M PLUS 1";
   font-style: normal;
   font-weight: 700;
-  src: url("assets/fonts/LINESeedJP_OTF_Bd.woff2") format("woff2");
+  src: url("assets/fonts/MPLUS1-Bold.woff2") format("woff2");
 }
 @font-face {
   font-display: swap;
-  font-family: "Seed";
+  font-family: "M PLUS 1";
   font-style: normal;
   font-weight: 800;
-  src: url("assets/fonts/LINESeedJP_OTF_Eb.woff2") format("woff2");
+  src: url("assets/fonts/MPLUS1-ExtraBold.woff2") format("woff2");
 }
 *[lang=ja] {
-  font-family: "Seed", sans-serif;
+  font-family: "M PLUS 1", sans-serif;
 }
 
 /* Document
@@ -509,7 +509,7 @@ select,
 optgroup,
 textarea {
   color: #404040;
-  font-family: "Helvetica Neue", "Seed", sans-serif;
+  font-family: "Helvetica Neue", "M PLUS 1", sans-serif;
   font-size: 16px;
   font-size: 1rem;
   line-height: 1.5;
@@ -1866,6 +1866,8 @@ body.single-mega-cd .game-detail-cover:not(.shrinkwrapped) img {
   -webkit-box-align: end;
       -ms-flex-align: end;
           align-items: end;
+  padding-bottom: var(--gap);
+  border-bottom: 1px solid #ddd;
 }
 
 .game-titles {
@@ -1876,11 +1878,22 @@ body.single-mega-cd .game-detail-cover:not(.shrinkwrapped) img {
     grid-column: 1/span 8;
   }
 }
+.game-titles .game-catalog-no {
+  margin: 0 0 0.25rem;
+  color: #666;
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 .game-titles .game-title {
   margin: 0;
   font-size: clamp(2.375rem, 4vw, 3.5rem);
   line-height: 1.05;
   letter-spacing: -0.015em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 .game-titles .japanese-title {
   margin: 0.25rem 0 0;
@@ -2148,6 +2161,31 @@ body.single-hardware .game-nav-cover {
   margin-top: var(--gap);
 }
 
+.overview,
+.author-comment,
+.author-notes,
+.verdict {
+  padding-top: var(--gap);
+  border-top: 1px solid #ddd;
+}
+.overview .sub-title,
+.author-comment .sub-title,
+.author-notes .sub-title,
+.verdict .sub-title {
+  margin: 0 0 var(--gap-half);
+  color: #19161B;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.overview .sub-title {
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
+}
+
 .overview p,
 .author-comment p,
 .author-notes p {
@@ -2173,53 +2211,49 @@ body.single-hardware .game-nav-cover {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  gap: var(--gap);
-}
-.verdict .sub-title {
-  margin: 0;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: var(--gap-half);
 }
 
 .verdict-badge {
   display: inline-block;
-  padding: 7px 14px;
-  background-color: #666;
-  color: white;
-  font-size: 0.875rem;
+  padding: 0 0 0 calc(var(--gap) - 6px);
+  border-left: 6px solid #666;
+  color: #19161B;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   text-decoration: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 .verdict-badge:hover, .verdict-badge:focus {
-  color: white;
-  opacity: 0.85;
+  color: #E4362A;
 }
 .verdict-badge.must_have {
-  background-color: #45A734;
+  border-left-color: #45A734;
 }
 .verdict-badge.worth_a_play {
-  background-color: #0060A8;
+  border-left-color: #0060A8;
 }
 .verdict-badge.fans_of_genre {
-  background-color: #E8A317;
-}
-.verdict-badge.fans_of_genre, .verdict-badge.fans_of_genre:hover, .verdict-badge.fans_of_genre:focus {
-  color: #19161B;
+  border-left-color: #E8A317;
 }
 .verdict-badge.language_barrier {
-  background-color: #19161B;
+  border-left-color: #19161B;
 }
 .verdict-badge.do_not_touch {
-  background-color: #E4362A;
+  border-left-color: #E4362A;
 }
 .verdict-badge.not_yet_reviewed {
-  background-color: #ddd;
-}
-.verdict-badge.not_yet_reviewed, .verdict-badge.not_yet_reviewed:hover, .verdict-badge.not_yet_reviewed:focus {
+  border-left-color: #ddd;
   color: #666;
 }
 

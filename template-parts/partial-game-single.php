@@ -123,6 +123,9 @@ $rotate = ( wp_rand( 0, 40 ) / 10 ) - 1.5;
     <header class="game-header">
 
       <div class="game-titles">
+        <?php if ( $catalog_no ) : ?>
+          <p class="game-catalog-no"><span class="screen-reader-text">Catalogue no. </span><?php echo esc_html( wp_strip_all_tags( $catalog_no ) ); ?></p>
+        <?php endif; ?>
         <?php the_title( '<h1 class="game-title">', '</h1>' ); ?>
         <?php if ( $jpn_title ) : ?>
           <p class="japanese-title" lang="ja"><?php echo wp_kses_post( $jpn_title ); ?></p>

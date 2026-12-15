@@ -22,6 +22,9 @@
   gap: var(--gap);
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: end;
+  // a rule under the title row, as under the site header
+  padding-bottom: var(--gap);
+  border-bottom: 1px solid $color_md-light-grey;
 }
 
 .game-titles {
@@ -31,11 +34,22 @@
     grid-column: 1 / span 8;
   }
 
+  // catalogue number above the title (also listed in Details)
+  .game-catalog-no {
+    margin: 0 0 0.25rem;
+    color: $color_md-grey;
+    font-size: 1.125rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    @include mixins.font-smoothing();
+  }
+
   .game-title {
     margin: 0;
     font-size: clamp(2.375rem, 4vw, 3.5rem);
     line-height: 1.05;
     letter-spacing: -0.015em;
+    @include mixins.font-smoothing();
   }
 
   .japanese-title {
@@ -310,6 +324,29 @@
 // ---------------------------------------------------------------------------
 // Copy and verdict
 
+// Overview, Comment, Notes and Verdict: each set off by a rule, with bold headings
+.overview,
+.author-comment,
+.author-notes,
+.verdict {
+  padding-top: var(--gap);
+  border-top: 1px solid $color_md-light-grey;
+
+  .sub-title {
+    margin: 0 0 var(--gap-half);
+    color: $color_black;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    @include mixins.font-smoothing();
+  }
+}
+
+.overview .sub-title {
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
+}
+
 .overview,
 .author-comment,
 .author-notes {
@@ -335,65 +372,52 @@
 
 .verdict {
   display: flex;
-  align-items: center;
-  gap: var(--gap);
-
-  .sub-title {
-    margin: 0;
-  }
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-half);
 }
 
+// the verdict reads as a big bold line with a coloured bar, not a pill
 .verdict-badge {
   display: inline-block;
-  padding: 7px 14px;
-  background-color: $color_md-grey;
-  color: white;
-  font-size: 0.875rem;
+  padding: 0 0 0 calc(var(--gap) - 6px);
+  border-left: 6px solid $color_md-grey;
+  color: $color_black;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   text-decoration: none;
   @include mixins.font-smoothing();
 
   &:hover,
   &:focus {
-    color: white;
-    opacity: 0.85;
+    color: $color_md-red;
   }
 
   &.must_have {
-    background-color: $color_md-green;
+    border-left-color: $color_md-green;
   }
 
   &.worth_a_play {
-    background-color: $color_md-blue;
+    border-left-color: $color_md-blue;
   }
 
   &.fans_of_genre {
-    background-color: $color_md-amber;
-
-    &,
-    &:hover,
-    &:focus {
-      color: $color_black;
-    }
+    border-left-color: $color_md-amber;
   }
 
   &.language_barrier {
-    background-color: $color_black;
+    border-left-color: $color_black;
   }
 
   &.do_not_touch {
-    background-color: $color_md-red;
+    border-left-color: $color_md-red;
   }
 
   &.not_yet_reviewed {
-    background-color: $color_md-light-grey;
-
-    &,
-    &:hover,
-    &:focus {
-      color: $color_md-grey;
-    }
+    border-left-color: $color_md-light-grey;
+    color: $color_md-grey;
   }
 }
 
